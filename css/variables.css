@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Design Tokens & Theme Variables
+   Drives all colors, typography, spacing, and transitions for Dark (late-night)
+   and Light (evening) themes.
+   ========================================================================== */
+
+:root {
+  /* Canonical sky palette stops (used for smooth gradient crossfading) */
+  --sky-dark-top: #020617;
+  --sky-dark-mid: #0a1a4a;
+  --sky-dark-horizon: #12307a;
+
+  --sky-light-top: #5b6aa8;
+  --sky-light-mid: #c9a0b9;
+  --sky-light-horizon: #ffb98a;
+
+  /* Typography */
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout & Rhythm */
+  --nav-height: 8.5rem;
+  --container-max: 72rem;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+
+  /* Motion */
+  --theme-transition: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: #8ab4ff;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --nav-height: 5.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Dark Theme — Late-Night Sky (default fallback)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sky-top: var(--sky-dark-top);
+  --sky-mid: var(--sky-dark-mid);
+  --sky-horizon: var(--sky-dark-horizon);
+
+  --text: #e8efff;
+  --text-muted: #9fb3d9;
+  --accent: #8ab4ff;
+  --accent-text: #8ab4ff;
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-bg-scrolled: rgba(6, 16, 46, 0.68);
+  --glass-border-scrolled: rgba(255, 255, 255, 0.2);
+
+  --focus-ring: #8ab4ff;
+  --btn-primary-text: #020617;
+  --hero-scrim: rgba(2, 6, 23, 0.36);
+
+  /* Landscape — Moonlit Night */
+  --hill-far: #12306a;
+  --hill-mid: #0f3a4a;
+  --hill-near: #0b2c33;
+  --grass-1: #0b2c33;
+  --grass-2: #14504d;
+  --grass-3: #1d6459;
+  --tree-leaf-0: #082628;
+  --tree-leaf-1: #0c3a3a;
+  --tree-leaf-2: #115046;
+  --tree-leaf-3: #1d6459;
+  --tree-trunk: #0d1a24;
+  --flower: #9fd0ff;
+  --water-glint: rgba(190, 218, 255, 0.46);
+  --rim-light: rgba(170, 200, 255, 0.35);
+  --landscape-mist: rgba(124, 174, 245, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   Light Theme — Evening Sky
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --sky-top: var(--sky-light-top);
+  --sky-mid: var(--sky-light-mid);
+  --sky-horizon: var(--sky-light-horizon);
+
+  --text: #2a1838;
+  --text-muted: #5d4666;
+  --accent: #e2672f;
+  --accent-text: #9e350c;
+
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-bg-scrolled: rgba(255, 255, 255, 0.64);
+  --glass-border-scrolled: rgba(255, 255, 255, 0.78);
+
+  --focus-ring: #2a1838;
+  --btn-primary-text: #2a1838;
+  --hero-scrim: rgba(255, 244, 238, 0.42);
+
+  /* Landscape — Evening Meadow */
+  --hill-far: #a9b88a;
+  --hill-mid: #6f9a3a;
+  --hill-near: #4a7530;
+  --grass-1: #4a7530;
+  --grass-2: #6f9a3a;
+  --grass-3: #9bbf4a;
+  --tree-leaf-0: #2f5420;
+  --tree-leaf-1: #4a7530;
+  --tree-leaf-2: #6f9a3a;
+  --tree-leaf-3: #9bbf4a;
+  --tree-trunk: #4a3322;
+  --flower: #8fc4e8;
+  --water-glint: rgba(255, 206, 152, 0.8);
+  --rim-light: rgba(255, 200, 120, 0.6);
+  --landscape-mist: rgba(255, 200, 156, 0.42);
+}

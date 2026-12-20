@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Page not found — Najma Shanaaz S Portfolio." />
+  <meta name="theme-color" content="#020617" />
+  <title>404 — Najma Shanaaz S</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Set initial theme before first paint -->
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches
+        ) {
+          theme = "light";
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#5b6aa8" : "#020617");
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap"
+  />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sky.css" />
+
+  <style>
+    .not-found {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: var(--container-pad);
+    }
+
+    .not-found__card {
+      width: 100%;
+      max-width: 30rem;
+      padding: clamp(2rem, 5vw, 3rem);
+      border-radius: 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.2);
+    }
+
+    [data-theme="light"] .not-found__card {
+      background: rgba(255, 250, 246, 0.62);
+      box-shadow: 0 14px 34px rgba(42, 24, 56, 0.1);
+    }
+
+    .not-found__code {
+      font-family: var(--font-heading);
+      font-size: clamp(3.25rem, 8vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent-text);
+      margin-bottom: 0.5rem;
+    }
+
+    .not-found__title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .not-found__text {
+      color: var(--text-muted);
+      font-size: 0.975rem;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+    }
+
+    [data-theme="light"] .not-found__text {
+      color: rgba(42, 24, 56, 0.84);
+    }
+
+    .not-found__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 9999px;
+      background: var(--accent);
+      color: var(--btn-primary-text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    [data-theme="light"] .not-found__btn {
+      color: #ffffff;
+    }
+
+    .not-found__btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(138, 180, 255, 0.35);
+    }
+
+    .not-found__btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div id="sky" class="sky" aria-hidden="true">
+    <div class="sky-layer sky-dark">
+      <div class="sky-dark__gradient"></div>
+    </div>
+    <div class="sky-layer sky-light">
+      <div class="sky-light__gradient"></div>
+    </div>
+  </div>
+
+  <main class="not-found">
+    <section class="not-found__card" aria-labelledby="not-found-title">
+      <p class="not-found__code">404</p>
+      <h1 id="not-found-title" class="not-found__title">Page not found</h1>
+      <p class="not-found__text">
+        The page you're looking for isn't here. Head back to the main portfolio.
+      </p>
+      <a class="not-found__btn" href="index.html">Back to Home</a>
+    </section>
+  </main>
+</body>
+</html>

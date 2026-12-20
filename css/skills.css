@@ -1,0 +1,364 @@
+/* ==========================================================================
+   Skills Section
+   One large glassmorphic box with 3 categories (Frontend, Backend, Design),
+   playful dodge-the-pointer physics, idle float, and startle sparkles.
+   ========================================================================== */
+
+.skills {
+  position: relative;
+  width: 100%;
+  max-width: 62.5rem; /* ~1000px */
+  margin-inline: auto;
+  padding: clamp(2.5rem, 5vw, 4.25rem) var(--container-pad);
+  scroll-margin-top: var(--nav-height);
+}
+
+.skills__header {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+.skills__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 1.5rem + 0.8vw, 2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.skills__subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+[data-theme="light"] .skills__title,
+[data-theme="light"] .skills__subtitle {
+  text-shadow: 0 1px 12px rgba(255, 244, 238, 0.55);
+}
+
+[data-theme="light"] .skills__subtitle {
+  color: rgba(42, 24, 56, 0.88);
+}
+
+/* --------------------------------------------------------------------------
+   Single Large Glass Box
+   -------------------------------------------------------------------------- */
+
+.skills-box {
+  position: relative;
+  width: 100%;
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.16);
+  touch-action: pan-y;
+
+  /* Reveal initial state */
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+[data-theme="light"] .skills-box {
+  background: rgba(255, 250, 246, 0.56);
+  box-shadow: 0 12px 30px rgba(42, 24, 56, 0.08);
+}
+
+.skills-box.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sparkles layer clipped cleanly to the box */
+.skills-sparkles {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.skills-sparkle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   3-Category Layout (1fr 1.5fr 1fr >= 900px, stacked < 900px)
+   -------------------------------------------------------------------------- */
+
+.skills-categories {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.skills-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 1.5rem;
+}
+
+.skills-category:first-child {
+  padding-top: 0;
+}
+
+.skills-category:last-child {
+  padding-bottom: 0;
+}
+
+.skills-category + .skills-category {
+  border-top: 1px solid var(--glass-border);
+  transition: border-color var(--theme-transition);
+}
+
+@media (min-width: 900px) {
+  .skills-categories {
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: start;
+  }
+
+  .skills-category {
+    padding-block: 0;
+    padding-inline: 1.5rem;
+  }
+
+  .skills-category:first-child {
+    padding-left: 0;
+  }
+
+  .skills-category:last-child {
+    padding-right: 0;
+  }
+
+  .skills-category + .skills-category {
+    border-top: none;
+    border-left: 1px solid var(--glass-border);
+  }
+}
+
+.skills-category__heading {
+  position: relative;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  text-align: center;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.skills-category__heading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  transition: background-color var(--theme-transition);
+}
+
+/* --------------------------------------------------------------------------
+   Logo Grids
+   -------------------------------------------------------------------------- */
+
+.skills-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .skills-grid--backend {
+    grid-template-columns: repeat(4, auto);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Logo Tiles (64px desktop, 56px mobile)
+   -------------------------------------------------------------------------- */
+
+.skills-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, 0.16);
+  will-change: transform;
+  z-index: 1;
+
+  /* Pop-in initial state */
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tile-stagger, 0) * 40ms + 120ms),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tile-stagger, 0) * 40ms + 120ms),
+    background-color var(--theme-transition),
+    border-color 200ms ease;
+}
+
+@media (min-width: 640px) {
+  .skills-tile {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+[data-theme="light"] .skills-tile {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 14px rgba(42, 24, 56, 0.08);
+}
+
+.skills-box.is-visible .skills-tile {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Once physics takes over, remove transform transition so rAF drives 60fps */
+.skills-box.is-physics-ready .skills-tile {
+  transition:
+    background-color var(--theme-transition),
+    border-color 200ms ease;
+}
+
+/* Speed-based soft accent glow (opacity only, driven by --tile-glow) */
+.skills-tile::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 20px;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 72%);
+  opacity: calc(var(--tile-glow, 0) * 0.55);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Keyboard focus ring + polite tool name label (only on keyboard focus) */
+.skills-tile:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  z-index: 4;
+}
+
+.skills-tile::after {
+  content: attr(aria-label);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(6, 16, 46, 0.9);
+  border: 1px solid var(--glass-border);
+  color: #e8efff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+[data-theme="light"] .skills-tile::after {
+  background: rgba(255, 250, 246, 0.96);
+  color: #2a1838;
+}
+
+.skills-tile:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Inner wrapper handles calm idle float independently of physics transform */
+.skills-tile__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.skills-box.is-visible .skills-tile__inner {
+  animation: skills-idle-float var(--idle-dur, 4s) ease-in-out var(--idle-delay, 0s)
+    infinite alternate;
+}
+
+@keyframes skills-idle-float {
+  0% {
+    transform: translateY(-2.5px);
+  }
+  100% {
+    transform: translateY(2.5px);
+  }
+}
+
+.skills-tile__img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Fallback
+   - No dodge physics, no sparkles, no idle float; gentle hover highlight only
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .skills-box,
+  .skills-tile {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+    transition:
+      background-color var(--theme-transition),
+      border-color var(--theme-transition);
+  }
+
+  .skills-box.is-visible .skills-tile__inner {
+    animation: none;
+  }
+
+  .skills-tile::before,
+  .skills-sparkles {
+    display: none;
+  }
+
+  .skills-tile:hover {
+    border-color: var(--accent);
+  }
+}

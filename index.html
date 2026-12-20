@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Najma Shanaaz S — final-year B.Sc. Computer Science student specializing in Python, AI/ML, full-stack development, and UI/UX design from Chennai, India."
+  />
+  <meta name="theme-color" content="#020617" />
+  <title>Najma Shanaaz S — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Najma Shanaaz S — Portfolio" />
+  <meta
+    property="og:description"
+    content="Final-year B.Sc. Computer Science student from Chennai, India — Python, AI/ML, full-stack development, and UI/UX design."
+  />
+  <meta
+    property="og:url"
+    content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/"
+  />
+  <meta
+    property="og:image"
+    content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/assets/profile/profile.jpg.jpeg"
+  />
+
+  <!-- Set initial theme before first paint to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      var theme = "dark";
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved === "light" || saved === "dark") {
+          theme = saved;
+        } else if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches
+        ) {
+          theme = "light";
+        }
+      } catch (e) {
+        if (
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: light)").matches
+        ) {
+          theme = "light";
+        }
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", theme === "light" ? "#5b6aa8" : "#020617");
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Fraunces (headings) & DM Sans (body/UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap"
+  />
+
+  <!-- Stylesheets (relative paths for local file:// and GitHub Pages) -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sky.css" />
+  <link rel="stylesheet" href="css/landscape.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/work.css" />
+  <link rel="stylesheet" href="css/education.css" />
+  <link rel="stylesheet" href="css/projects.css" />
+  <link rel="stylesheet" href="css/skills.css" />
+  <link rel="stylesheet" href="css/highlights.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+  <link rel="stylesheet" href="css/cursor.css" />
+  <link rel="stylesheet" href="css/music.css" />
+
+  <!-- Deferred plain JS scripts (compatible with file:// and GitHub Pages) -->
+  <script defer src="js/theme.js"></script>
+  <script defer src="js/sky.js"></script>
+  <script defer src="js/landscape.js"></script>
+  <script defer src="js/navbar.js"></script>
+  <script defer src="js/hero.js"></script>
+  <script defer src="js/work.js"></script>
+  <script defer src="js/education.js"></script>
+  <script defer src="js/projects.js"></script>
+  <script defer src="js/skills.js"></script>
+  <script defer src="js/highlights.js"></script>
+  <script defer src="js/contact.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- Full-page animated sky backdrop -->
+  <div id="sky" class="sky" aria-hidden="true">
+    <!-- Dark Theme: Late-night sky with stars -->
+    <div class="sky-layer sky-dark">
+      <div class="sky-dark__gradient"></div>
+      <canvas id="sky-stars-canvas" class="sky-stars-canvas"></canvas>
+
+      <!-- 7 round bright stars (no cross flares), clear of navbar & headings -->
+      <div class="sky-hero-stars">
+        <span class="hero-star hero-star--1"></span>
+        <span class="hero-star hero-star--2"></span>
+        <span class="hero-star hero-star--3"></span>
+        <span class="hero-star hero-star--4"></span>
+        <span class="hero-star hero-star--5"></span>
+        <span class="hero-star hero-star--6"></span>
+        <span class="hero-star hero-star--7"></span>
+      </div>
+
+      <!-- 5 spaced, single-path cumulus night clouds (no internal circle seams or shadow discs) -->
+      <div class="sky-dark-clouds">
+        <svg class="sky-svg-defs" width="0" height="0" focusable="false">
+          <defs>
+            <filter id="night-cumulus-filter" x="-20%" y="-25%" width="140%" height="150%">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.012"
+                numOctaves="2"
+                seed="11"
+                result="noise"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="noise"
+                scale="10"
+                xChannelSelector="R"
+                yChannelSelector="G"
+                result="displaced"
+              />
+              <feGaussianBlur in="displaced" stdDeviation="2.5" />
+            </filter>
+            <filter id="night-rim-blur" x="-20%" y="-40%" width="140%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" />
+            </filter>
+            <linearGradient id="night-cumulus-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2a4a9a" />
+              <stop offset="52%" stop-color="#1c3a85" />
+              <stop offset="100%" stop-color="#0d1f4f" />
+            </linearGradient>
+            <linearGradient id="night-rim-fade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7fa6ee" stop-opacity="0" />
+              <stop offset="28%" stop-color="#7fa6ee" stop-opacity="0.22" />
+              <stop offset="52%" stop-color="#7fa6ee" stop-opacity="0.25" />
+              <stop offset="76%" stop-color="#7fa6ee" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#7fa6ee" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Large low horizon cumulus cloud 1 -->
+        <div class="night-cloud night-cloud--1">
+          <svg viewBox="0 0 560 180" fill="none">
+            <g filter="url(#night-cumulus-filter)">
+              <path
+                d="M66 138 C46 138 38 122 52 108 C64 96 86 98 98 104 C104 78 134 64 162 72 C176 42 222 26 266 36 C288 18 338 22 356 54 C386 48 416 66 420 92 C448 86 480 96 492 114 C506 126 496 140 474 140 C360 144 180 144 66 138 Z"
+                fill="url(#night-cumulus-grad)"
+              />
+              <path
+                d="M158 70 C178 42 222 28 266 36 C288 20 336 24 354 54 C332 42 296 36 264 46 C224 40 188 54 158 70 Z"
+                fill="url(#night-rim-fade)"
+                filter="url(#night-rim-blur)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Large low horizon cumulus cloud 2 -->
+        <div class="night-cloud night-cloud--2">
+          <svg viewBox="0 0 520 170" fill="none">
+            <g filter="url(#night-cumulus-filter)">
+              <path
+                d="M62 132 C44 132 38 116 54 104 C68 92 92 94 104 100 C114 74 144 62 172 70 C190 40 236 26 278 38 C306 24 346 34 360 60 C388 56 416 74 422 96 C448 94 472 106 476 122 C478 134 464 136 446 136 C330 138 168 138 62 132 Z"
+                fill="url(#night-cumulus-grad)"
+              />
+              <path
+                d="M170 68 C192 40 236 28 278 38 C304 26 344 36 358 60 C334 48 300 42 272 48 C234 42 198 52 170 68 Z"
+                fill="url(#night-rim-fade)"
+                filter="url(#night-rim-blur)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Medium mid-sky cumulus cloud 3 -->
+        <div class="night-cloud night-cloud--3">
+          <svg viewBox="0 0 380 140" fill="none">
+            <g filter="url(#night-cumulus-filter)">
+              <path
+                d="M46 106 C32 106 28 94 40 84 C52 74 70 76 80 80 C88 60 114 50 136 56 C152 34 190 24 224 34 C246 28 274 40 282 60 C306 58 328 70 334 86 C340 98 330 108 312 108 C226 110 124 110 46 106 Z"
+                fill="url(#night-cumulus-grad)"
+              />
+              <path
+                d="M134 56 C152 34 190 26 224 34 C244 30 270 40 280 58 C258 48 234 44 214 44 C184 40 158 46 134 56 Z"
+                fill="url(#night-rim-fade)"
+                filter="url(#night-rim-blur)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Medium mid-sky cumulus cloud 4 -->
+        <div class="night-cloud night-cloud--4">
+          <svg viewBox="0 0 340 130" fill="none">
+            <g filter="url(#night-cumulus-filter)">
+              <path
+                d="M42 98 C30 98 26 86 38 78 C50 70 68 72 78 76 C88 56 112 46 134 52 C152 32 186 24 214 34 C236 30 258 44 264 62 C284 62 302 74 304 88 C306 98 294 102 278 102 C198 104 110 102 42 98 Z"
+                fill="url(#night-cumulus-grad)"
+              />
+              <path
+                d="M132 52 C152 32 186 26 214 34 C234 32 254 44 262 60 C242 48 220 44 198 44 C174 40 152 44 132 52 Z"
+                fill="url(#night-rim-fade)"
+                filter="url(#night-rim-blur)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Small stretched upper-sky cloud 5 -->
+        <div class="night-cloud night-cloud--5">
+          <svg viewBox="0 0 320 90" fill="none">
+            <g filter="url(#night-cumulus-filter)">
+              <path
+                d="M34 66 C22 66 20 56 32 50 C48 44 68 46 82 48 C98 34 132 28 164 34 C190 26 226 30 246 44 C268 44 288 50 292 60 C294 68 282 70 266 70 C190 70 102 70 34 66 Z"
+                fill="url(#night-cumulus-grad)"
+              />
+              <path
+                d="M108 38 C134 30 166 28 194 32 C214 30 232 34 244 44 C220 38 194 38 166 38 C142 36 124 36 108 38 Z"
+                fill="url(#night-rim-fade)"
+                filter="url(#night-rim-blur)"
+              />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Shooting stars spawned dynamically by js/sky.js -->
+      <div id="sky-shooting-layer" class="sky-shooting-layer"></div>
+    </div>
+
+    <!-- Light Theme: Evening sky -->
+    <div class="sky-layer sky-light">
+      <div class="sky-light__gradient"></div>
+      <div class="sky-light__horizon-glow"></div>
+
+      <!-- 2 faint early-evening stars near the top -->
+      <div class="sky-evening-stars">
+        <span class="evening-star evening-star--1"></span>
+        <span class="evening-star evening-star--2"></span>
+      </div>
+
+      <!-- 5 layered soft blurred cloud shapes with warm orange undersides & pink-gold highlights -->
+      <div class="sky-parallax-layer" data-parallax="0.6">
+        <svg class="sky-svg-defs" width="0" height="0" focusable="false">
+          <defs>
+            <filter id="evening-cloud-blur-soft" x="-45%" y="-55%" width="190%" height="210%">
+              <feGaussianBlur stdDeviation="13" />
+            </filter>
+            <filter id="evening-cloud-blur-deep" x="-45%" y="-55%" width="190%" height="210%">
+              <feGaussianBlur stdDeviation="19" />
+            </filter>
+          </defs>
+        </svg>
+
+        <div class="evening-cloud evening-cloud--1">
+          <svg viewBox="0 0 480 180" fill="none">
+            <g filter="url(#evening-cloud-blur-deep)">
+              <ellipse cx="170" cy="108" rx="112" ry="29" fill="rgba(255, 118, 48, 0.66)" />
+              <ellipse cx="295" cy="112" rx="124" ry="27" fill="rgba(246, 108, 42, 0.58)" />
+              <ellipse cx="205" cy="82" rx="95" ry="30" fill="rgba(255, 184, 132, 0.58)" />
+              <ellipse cx="290" cy="84" rx="78" ry="24" fill="rgba(255, 202, 162, 0.52)" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="evening-cloud evening-cloud--2">
+          <svg viewBox="0 0 540 190" fill="none">
+            <g filter="url(#evening-cloud-blur-soft)">
+              <ellipse cx="185" cy="118" rx="128" ry="29" fill="rgba(255, 118, 48, 0.66)" />
+              <ellipse cx="345" cy="114" rx="130" ry="28" fill="rgba(246, 104, 40, 0.58)" />
+              <ellipse cx="240" cy="86" rx="115" ry="33" fill="rgba(255, 186, 136, 0.6)" />
+              <ellipse cx="340" cy="88" rx="88" ry="25" fill="rgba(255, 206, 166, 0.52)" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="evening-cloud evening-cloud--3">
+          <svg viewBox="0 0 440 170" fill="none">
+            <g filter="url(#evening-cloud-blur-soft)">
+              <ellipse cx="165" cy="104" rx="100" ry="25" fill="rgba(255, 122, 52, 0.64)" />
+              <ellipse cx="272" cy="106" rx="104" ry="23" fill="rgba(248, 112, 46, 0.58)" />
+              <ellipse cx="218" cy="78" rx="98" ry="27" fill="rgba(255, 188, 140, 0.56)" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="evening-cloud evening-cloud--4">
+          <svg viewBox="0 0 580 200" fill="none">
+            <g filter="url(#evening-cloud-blur-deep)">
+              <ellipse cx="215" cy="124" rx="145" ry="31" fill="rgba(255, 116, 46, 0.66)" />
+              <ellipse cx="375" cy="122" rx="134" ry="29" fill="rgba(244, 102, 42, 0.58)" />
+              <ellipse cx="275" cy="92" rx="130" ry="33" fill="rgba(255, 184, 132, 0.58)" />
+              <ellipse cx="380" cy="96" rx="92" ry="26" fill="rgba(255, 200, 158, 0.5)" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="evening-cloud evening-cloud--5">
+          <svg viewBox="0 0 420 160" fill="none">
+            <g filter="url(#evening-cloud-blur-soft)">
+              <ellipse cx="155" cy="96" rx="94" ry="23" fill="rgba(255, 122, 52, 0.62)" />
+              <ellipse cx="255" cy="98" rx="90" ry="21" fill="rgba(248, 112, 48, 0.56)" />
+              <ellipse cx="205" cy="72" rx="92" ry="25" fill="rgba(255, 190, 144, 0.55)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <nav class="navbar" id="navbar" aria-label="Primary navigation">
+      <!-- Brand: "NS" monogram in Fraunces + "Najma Shanaaz" -->
+      <a class="navbar__brand" href="#about" aria-label="Najma Shanaaz — back to top">
+        <span class="navbar__monogram" aria-hidden="true">NS</span>
+        <span class="navbar__name">Najma Shanaaz</span>
+      </a>
+
+      <!-- Horizontal navigation links (scrollable strip on mobile, single row on desktop) -->
+      <div class="navbar__links-wrap" id="navbar-links-wrap">
+        <div class="navbar__track" id="navbar-track">
+          <ul class="navbar__links" id="navbar-links">
+            <li><a class="navbar__link" href="#about">About</a></li>
+            <li><a class="navbar__link" href="#work">Work</a></li>
+            <li><a class="navbar__link" href="#education">Education</a></li>
+            <li><a class="navbar__link" href="#projects">Projects</a></li>
+            <li><a class="navbar__link" href="#skills">Skills</a></li>
+            <li><a class="navbar__link" href="#highlights">Highlights</a></li>
+            <li><a class="navbar__link" href="#contact">Contact</a></li>
+          </ul>
+          <span class="navbar__indicator" id="navbar-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Far right: ThemeToggle pill button -->
+      <div class="navbar__actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="Switch to evening light theme"
+        >
+          <span class="theme-toggle__icons" aria-hidden="true">
+            <!-- Sun icon (Feather/Lucide style) -->
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+
+            <!-- Moon icon (Feather/Lucide style) -->
+            <svg
+              class="theme-toggle__icon theme-toggle__icon--moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+          <span class="theme-toggle__text">Dark</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- About / Hero Section -->
+    <section id="about" class="hero" aria-labelledby="hero-heading">
+      <div class="hero__inner">
+        <div class="hero__grid">
+          <!-- Left (~60% desktop): Text & CTAs -->
+          <div class="hero__content">
+            <p class="hero__eyebrow hero__stagger" style="--stagger: 1">
+              Hello, I'm
+            </p>
+
+            <h1 id="hero-heading" class="hero__title hero__stagger" style="--stagger: 2">
+              Najma Shanaaz S
+            </h1>
+
+            <p class="hero__role hero__stagger" style="--stagger: 3">
+              <span class="sr-only">
+                Python Developer, AI &amp; ML Enthusiast, Data Analytics Intern, UI/UX Designer
+              </span>
+              <span id="hero-role-text" class="hero__role-text" aria-hidden="true">Python Developer</span><span class="hero__cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero__intro hero__stagger" style="--stagger: 4">
+              Final-year B.Sc. Computer Science student from Chennai, passionate about software development, digital transformation, and AI solutions. I build full-stack apps, AI-powered tools, and clean, thoughtful interfaces.
+            </p>
+
+            <div class="hero__actions hero__stagger" style="--stagger: 5">
+              <a class="hero__btn hero__btn--primary" href="#projects">
+                View Projects
+              </a>
+              <a
+                class="hero__btn hero__btn--secondary"
+                href="assets/Najma_Shanaaz_Resume.pdf"
+                download
+              >
+                <svg
+                  class="hero__btn-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+              <a class="hero__btn hero__btn--ghost" href="#contact">
+                Contact Me
+              </a>
+            </div>
+
+            <div class="hero__socials hero__stagger" style="--stagger: 6">
+              <a
+                class="hero__social"
+                href="https://github.com/najmashanaaz"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </a>
+
+              <a
+                class="hero__social"
+                href="https://www.linkedin.com/in/najma-shanaaz-83a262311/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+
+              <a
+                class="hero__social"
+                href="mailto:najmashanaaz@gmail.com"
+                aria-label="Email Najma Shanaaz"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right (~40% desktop, top mobile): Floating Portrait Profile Image -->
+          <div class="hero__media hero__stagger" style="--stagger: 2">
+            <div class="hero__avatar-float">
+              <div class="hero__avatar" id="hero-avatar">
+                <img
+                  id="hero-avatar-img"
+                  class="hero__avatar-img"
+                  src="assets/profile/profile.jpg.jpeg"
+                  alt="Najma Shanaaz S"
+                  width="340"
+                  height="425"
+                  decoding="async"
+                  onerror="this.closest('.hero__avatar').classList.add('is-fallback')"
+                />
+                <span class="hero__avatar-fallback" aria-hidden="true">NS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience Section -->
+    <section id="work" class="work" aria-labelledby="work-heading">
+      <header class="work__header">
+        <h2 id="work-heading" class="work__title">Work Experience</h2>
+        <p class="work__subtitle">Where I've learned and built.</p>
+      </header>
+
+      <ol class="work-timeline">
+        <li class="work-timeline__track" aria-hidden="true"></li>
+        <li class="work-timeline__line" aria-hidden="true"></li>
+
+        <li class="work-timeline__item" style="--work-stagger: 0">
+          <span class="work-timeline__dot" aria-hidden="true"></span>
+          <article class="work-card">
+            <h3 class="work-card__role">Data Analytics Intern</h3>
+            <div class="work-card__meta">
+              <span class="work-card__company">Positive Integers Pvt. Ltd.</span>
+              <span class="work-card__pill">Internship</span>
+            </div>
+            <ul class="work-card__bullets">
+              <li>
+                Worked with analytics and engineering teams on data-driven solutions and
+                automation workflows.
+              </li>
+              <li>
+                Cleaned and preprocessed data, scaled features and ran exploratory analysis.
+              </li>
+            </ul>
+            <ul class="work-card__chips" aria-label="Skills used">
+              <li class="work-chip">Python</li>
+              <li class="work-chip">Pandas</li>
+              <li class="work-chip">Scikit-learn</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="work-timeline__item" style="--work-stagger: 1">
+          <span class="work-timeline__dot" aria-hidden="true"></span>
+          <article class="work-card">
+            <h3 class="work-card__role">Python Developer Intern</h3>
+            <div class="work-card__meta">
+              <span class="work-card__company">Elevate Labs</span>
+              <span class="work-card__pill">Internship</span>
+            </div>
+            <ul class="work-card__bullets">
+              <li>Built Python-based projects and applications.</li>
+              <li>Sharpened debugging, problem solving and clean-code habits.</li>
+            </ul>
+            <ul class="work-card__chips" aria-label="Skills used">
+              <li class="work-chip">Python</li>
+              <li class="work-chip">Debugging</li>
+              <li class="work-chip">Clean Code</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="work-timeline__item" style="--work-stagger: 2">
+          <span class="work-timeline__dot" aria-hidden="true"></span>
+          <article class="work-card">
+            <h3 class="work-card__role">Design Lead</h3>
+            <div class="work-card__meta">
+              <span class="work-card__company">SheBuilds</span>
+              <span class="work-card__pill">Volunteer</span>
+            </div>
+            <ul class="work-card__bullets">
+              <li>Designed posters and social media creatives for community events.</li>
+              <li>Kept visuals consistent with the brand across the team.</li>
+            </ul>
+            <ul class="work-card__chips" aria-label="Skills used">
+              <li class="work-chip">Poster Design</li>
+              <li class="work-chip">Social Media</li>
+              <li class="work-chip">Branding</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education" aria-labelledby="education-heading">
+      <header class="education__header">
+        <h2 id="education-heading" class="education__title">Education</h2>
+        <p class="education__subtitle">Where I'm learning.</p>
+      </header>
+
+      <div class="edu-box edu-card">
+        <ul class="edu-list">
+          <li class="edu-row">
+            <svg
+              class="edu-row__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <div class="edu-row__body">
+              <div class="edu-row__top">
+                <h3 class="edu-row__degree">Bachelor of Science in Computer Science</h3>
+                <div class="edu-row__pills">
+                  <span class="edu-row__pill">2024 – Present</span>
+                  <span class="edu-row__pill edu-row__pill--score">CGPA 6.9</span>
+                </div>
+              </div>
+              <p class="edu-row__institution">
+                SSS Shasun Jain College for Women, Madras University
+              </p>
+            </div>
+          </li>
+
+          <li class="edu-row">
+            <svg
+              class="edu-row__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            <div class="edu-row__body">
+              <div class="edu-row__top">
+                <h3 class="edu-row__degree">Higher Secondary (HSC)</h3>
+                <div class="edu-row__pills">
+                  <span class="edu-row__pill">2023 – 2024</span>
+                  <span class="edu-row__pill edu-row__pill--score">72%</span>
+                </div>
+              </div>
+              <p class="edu-row__institution">
+                Daniel Matriculation Higher Secondary School
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects" aria-labelledby="projects-heading">
+      <header class="projects__header">
+        <h2 id="projects-heading" class="projects__title">Projects</h2>
+        <p class="projects__subtitle">Things I've built.</p>
+      </header>
+
+      <ul class="projects-grid">
+        <li class="projects-grid__item">
+          <article class="project-card" style="--project-stagger: 0">
+            <div class="project-card__meta">
+              <span class="project-card__label">Full Stack</span>
+            </div>
+            <h3 class="project-card__title">Trust API</h3>
+            <p class="project-card__subtitle">API Reliability Monitoring Platform</p>
+            <p class="project-card__desc">
+              Built a full-stack application to monitor the health, uptime and reliability
+              of 10+ public APIs in real time. Added real-time alerts for downtime, high
+              response times and service failures for proactive monitoring. Also designed
+              a companion VS Code extension (packaged as .vsix) that shows live
+              reliability scores.
+            </p>
+            <nav class="project-card__links" aria-label="Trust API links">
+              <!-- TODO: add demo link -->
+              <a class="project-card__link" href="#" aria-label="Trust API demo">Demo</a>
+              <!-- TODO: add source link -->
+              <a class="project-card__link" href="#" aria-label="Trust API source code">
+                Source
+              </a>
+            </nav>
+          </article>
+        </li>
+
+        <li class="projects-grid__item">
+          <article class="project-card" style="--project-stagger: 1">
+            <div class="project-card__meta">
+              <span class="project-card__label">AI / ML</span>
+              <span class="project-card__status">In progress</span>
+            </div>
+            <h3 class="project-card__title">Aura Skin</h3>
+            <p class="project-card__subtitle">AI Skincare Recommendation System</p>
+            <p class="project-card__desc">
+              A web app that recommends skincare products based on a user's skin type and
+              allergies, using a fine-tuned CNN, RAG retrieval and an LLM. The
+              architecture is documented in an IEEE-format research paper.
+            </p>
+            <nav class="project-card__links" aria-label="Aura Skin links">
+              <!-- TODO: add demo link -->
+              <a class="project-card__link" href="#" aria-label="Aura Skin demo">Demo</a>
+              <!-- TODO: add source link -->
+              <a class="project-card__link" href="#" aria-label="Aura Skin source code">
+                Source
+              </a>
+            </nav>
+          </article>
+        </li>
+
+        <li class="projects-grid__item">
+          <article class="project-card" style="--project-stagger: 2">
+            <div class="project-card__meta">
+              <span class="project-card__label">AI / Education</span>
+            </div>
+            <h3 class="project-card__title">The Focus Zone</h3>
+            <p class="project-card__subtitle">AI Powered Learning Platform</p>
+            <p class="project-card__desc">
+              An AI-based learning platform built with the Gemini API. It provides chatbot
+              support, concept explanations and personalised learning assistance.
+            </p>
+            <nav class="project-card__links" aria-label="The Focus Zone links">
+              <!-- TODO: add demo link -->
+              <a class="project-card__link" href="#" aria-label="The Focus Zone demo">
+                Demo
+              </a>
+              <!-- TODO: add source link -->
+              <a
+                class="project-card__link"
+                href="#"
+                aria-label="The Focus Zone source code"
+              >
+                Source
+              </a>
+            </nav>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills" aria-labelledby="skills-heading">
+      <header class="skills__header">
+        <h2 id="skills-heading" class="skills__title">Skills</h2>
+        <p class="skills__subtitle">Tools I work with.</p>
+      </header>
+
+      <div class="skills-box">
+        <div class="skills-sparkles" aria-hidden="true"></div>
+        <div class="skills-categories">
+          <!-- Frontend -->
+          <div class="skills-category">
+            <h3 class="skills-category__heading">Frontend</h3>
+            <ul class="skills-grid">
+              <li class="skills-tile" tabindex="0" aria-label="HTML5" style="--tile-stagger: 0">
+                <span class="skills-tile__inner" style="--idle-dur: 3.8s; --idle-delay: -0.4s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/html5.svg"
+                    alt="HTML5"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="CSS3" style="--tile-stagger: 1">
+                <span class="skills-tile__inner" style="--idle-dur: 4.3s; --idle-delay: -1.7s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/css3.svg"
+                    alt="CSS3"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="JavaScript" style="--tile-stagger: 2">
+                <span class="skills-tile__inner" style="--idle-dur: 3.5s; --idle-delay: -2.3s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/javascript.svg"
+                    alt="JavaScript"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="React" style="--tile-stagger: 3">
+                <span class="skills-tile__inner" style="--idle-dur: 4.6s; --idle-delay: -0.9s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/react.svg"
+                    alt="React"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Backend -->
+          <div class="skills-category">
+            <h3 class="skills-category__heading">Backend</h3>
+            <ul class="skills-grid skills-grid--backend">
+              <li class="skills-tile" tabindex="0" aria-label="Python" style="--tile-stagger: 4">
+                <span class="skills-tile__inner" style="--idle-dur: 4.1s; --idle-delay: -1.2s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/python.svg"
+                    alt="Python"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="C" style="--tile-stagger: 5">
+                <span class="skills-tile__inner" style="--idle-dur: 3.7s; --idle-delay: -2.8s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/c.svg"
+                    alt="C"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="C++" style="--tile-stagger: 6">
+                <span class="skills-tile__inner" style="--idle-dur: 4.5s; --idle-delay: -0.6s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/cplusplus.svg"
+                    alt="C++"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="MySQL" style="--tile-stagger: 7">
+                <span class="skills-tile__inner" style="--idle-dur: 3.9s; --idle-delay: -1.9s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/mysql.svg"
+                    alt="MySQL"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="PostgreSQL" style="--tile-stagger: 8">
+                <span class="skills-tile__inner" style="--idle-dur: 4.7s; --idle-delay: -3.1s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/postgresql.svg"
+                    alt="PostgreSQL"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="Git" style="--tile-stagger: 9">
+                <span class="skills-tile__inner" style="--idle-dur: 3.6s; --idle-delay: -1.4s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/git.svg"
+                    alt="Git"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="GitHub" style="--tile-stagger: 10">
+                <span class="skills-tile__inner" style="--idle-dur: 4.2s; --idle-delay: -2.5s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/github.svg"
+                    alt="GitHub"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="Render" style="--tile-stagger: 11">
+                <span class="skills-tile__inner" style="--idle-dur: 4.4s; --idle-delay: -0.2s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/render.svg"
+                    alt="Render"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Design -->
+          <div class="skills-category">
+            <h3 class="skills-category__heading">Design</h3>
+            <ul class="skills-grid">
+              <li class="skills-tile" tabindex="0" aria-label="Figma" style="--tile-stagger: 12">
+                <span class="skills-tile__inner" style="--idle-dur: 4.0s; --idle-delay: -1.1s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/figma.svg"
+                    alt="Figma"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li class="skills-tile" tabindex="0" aria-label="Canva" style="--tile-stagger: 13">
+                <span class="skills-tile__inner" style="--idle-dur: 3.7s; --idle-delay: -2.2s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/canva.svg"
+                    alt="Canva"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li
+                class="skills-tile"
+                tabindex="0"
+                aria-label="Adobe Photoshop"
+                style="--tile-stagger: 14"
+              >
+                <span class="skills-tile__inner" style="--idle-dur: 4.5s; --idle-delay: -0.7s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/photoshop.svg"
+                    alt="Adobe Photoshop"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+              <li
+                class="skills-tile"
+                tabindex="0"
+                aria-label="Adobe Illustrator"
+                style="--tile-stagger: 15"
+              >
+                <span class="skills-tile__inner" style="--idle-dur: 3.9s; --idle-delay: -2.9s">
+                  <img
+                    class="skills-tile__img"
+                    src="assets/skills/illustrator.svg"
+                    alt="Adobe Illustrator"
+                    width="38"
+                    height="38"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights" class="highlights" aria-labelledby="highlights-heading">
+      <header class="highlights__header">
+        <h2 id="highlights-heading" class="highlights__title">Highlights</h2>
+        <p class="highlights__subtitle">Moments I'm proud of.</p>
+        <button
+          type="button"
+          id="highlights-toggle"
+          class="highlights__toggle"
+          aria-pressed="false"
+          aria-label="Pause highlights"
+        >
+          <svg
+            class="highlights__toggle-icon highlights__toggle-icon--pause"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <svg
+            class="highlights__toggle-icon highlights__toggle-icon--play"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </button>
+      </header>
+
+      <div class="highlights-strip">
+        <div class="highlights-track"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+      <header class="contact__header">
+        <h2 id="contact-heading" class="contact__title">Contact Me</h2>
+        <p class="contact__subtitle">
+          Feel free to reach out for collaborations or just a chat!
+        </p>
+      </header>
+
+      <div class="contact-box">
+        <div class="contact-box__cta-wrap">
+          <a
+            class="contact-cta"
+            href="mailto:najmashanaaz@gmail.com?subject=Hello%20Najma"
+            aria-label="Say Hello via email"
+          >
+            <svg
+              class="contact-cta__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Say Hello</span>
+          </a>
+        </div>
+
+        <ul class="contact-list">
+          <li class="contact-item" style="--contact-stagger: 0">
+            <a
+              class="contact-row"
+              href="mailto:najmashanaaz@gmail.com"
+              aria-label="Email najmashanaaz@gmail.com"
+            >
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span class="contact-row__text">
+                <span class="contact-row__label">Email</span>
+                <span class="contact-row__value">najmashanaaz@gmail.com</span>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              id="copy-email-btn"
+              class="contact-copy"
+              aria-label="Copy email address"
+            >
+              <svg
+                class="contact-copy__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <svg
+                class="contact-copy__check"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="contact-copy__tooltip" aria-hidden="true">Copied!</span>
+            </button>
+            <span id="copy-email-status" class="sr-only" aria-live="polite"></span>
+          </li>
+
+          <li class="contact-item" style="--contact-stagger: 1">
+            <a
+              class="contact-row"
+              href="tel:+918148617268"
+              aria-label="Call +91 81486 17268"
+            >
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+              </span>
+              <span class="contact-row__text">
+                <span class="contact-row__label">Phone</span>
+                <span class="contact-row__value">+91 81486 17268</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="contact-item" style="--contact-stagger: 2">
+            <a
+              class="contact-row"
+              href="https://github.com/najmashanaaz"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile najmashanaaz"
+            >
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  ></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+              </span>
+              <span class="contact-row__text">
+                <span class="contact-row__label">GitHub</span>
+                <span class="contact-row__value">github.com/najmashanaaz</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="contact-item" style="--contact-stagger: 3">
+            <a
+              class="contact-row"
+              href="https://www.linkedin.com/in/najma-shanaaz-83a262311/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile Najma Shanaaz"
+            >
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  ></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </span>
+              <span class="contact-row__text">
+                <span class="contact-row__label">LinkedIn</span>
+                <span class="contact-row__value">linkedin.com/in/najma-shanaaz</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="contact-item contact-item--full" style="--contact-stagger: 4">
+            <div class="contact-row">
+              <span class="contact-row__icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <span class="contact-row__text">
+                <span class="contact-row__label">Location</span>
+                <span class="contact-row__value">Chennai, India</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landscape-footer" id="landscape-footer">
+    <!-- Footer attribution pill above the grass line -->
+    <div class="landscape-footer__content">
+      <p class="site-footer__pill">&copy; Najma Shanaaz S</p>
+    </div>
+
+    <!-- Calm Grassland Landscape (only at end of page, fades smoothly into sky) -->
+    <div class="landscape" id="landscape" aria-hidden="true">
+      <div class="landscape__reveal" id="landscape-reveal">
+        <!-- Soft drifting mist above far hills -->
+        <div class="landscape__mist"></div>
+
+        <!-- 1. Far Hills -->
+        <div class="landscape__layer landscape__layer--far" data-landscape-depth="4">
+          <svg class="landscape__svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path
+              class="landscape__far-hill"
+              d="M0 260 L0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122 L1440 260 Z"
+            />
+            <path
+              class="landscape__rim"
+              d="M0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122"
+              opacity="0.4"
+            />
+          </svg>
+        </div>
+
+        <!-- 2. Distant Valley & Reflective Water Glints (no small trees) -->
+        <div class="landscape__layer landscape__layer--distant" data-landscape-depth="5.5">
+          <svg class="landscape__svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <path
+              class="landscape__distant-valley"
+              d="M0 260 L0 152 Q280 134 580 150 Q890 166 1180 138 Q1330 128 1440 142 L1440 260 Z"
+            />
+            <path
+              class="landscape__water-glint"
+              d="M610 162 Q715 156 825 162 Q905 166 965 164 Q880 172 760 170 Q665 168 610 162 Z"
+            />
+            <path
+              class="landscape__water-glint"
+              d="M1060 152 Q1165 147 1280 153 Q1365 157 1422 154 Q1350 162 1235 160 Q1135 159 1060 152 Z"
+            />
+          </svg>
+        </div>
+
+        <!-- 3. Mid Meadow Slope & Soft Sunlit Highlight Patches -->
+        <div class="landscape__layer landscape__layer--mid" data-landscape-depth="7">
+          <svg class="landscape__svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="meadow-slope-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--grass-3)" />
+                <stop offset="48%" stop-color="var(--hill-mid)" />
+                <stop offset="100%" stop-color="var(--hill-near)" />
+              </linearGradient>
+              <filter id="meadow-patch-blur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="14" />
+              </filter>
+            </defs>
+
+            <!-- Broad rounded meadow slope -->
+            <path
+              class="landscape__mid-hill"
+              fill="url(#meadow-slope-grad)"
+              d="M0 260 L0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170 L1440 260 Z"
+            />
+
+            <!-- Soft sunlit grass highlight patches -->
+            <g filter="url(#meadow-patch-blur)" opacity="0.34">
+              <ellipse cx="260" cy="176" rx="180" ry="24" fill="var(--grass-3)" />
+              <ellipse cx="760" cy="204" rx="220" ry="26" fill="var(--grass-3)" />
+              <ellipse cx="1220" cy="192" rx="190" ry="22" fill="var(--grass-3)" />
+            </g>
+
+            <path
+              class="landscape__rim"
+              d="M0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170"
+            />
+
+            <!-- Near meadow floor -->
+            <path
+              class="landscape__near-hill"
+              d="M0 260 L0 194 Q360 202 740 212 Q1120 220 1440 206 L1440 260 Z"
+            />
+          </svg>
+        </div>
+
+        <!-- 4. Big Painted-Style Oak Tree (Left Side) -->
+        <div class="landscape__tree-wrap" data-landscape-depth="9">
+          <svg class="landscape__tree-svg" viewBox="0 0 420 360" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <filter id="oak-shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="0.9" />
+              </filter>
+              <filter id="oak-contact-blur" x="-25%" y="-40%" width="150%" height="180%">
+                <feGaussianBlur stdDeviation="4.5" />
+              </filter>
+              <filter id="oak-leafy-edge" x="-12%" y="-12%" width="124%" height="124%">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.036"
+                  numOctaves="2"
+                  seed="14"
+                  result="noise"
+                />
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="6"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+
+            <!-- Soft contact shadow on the grass under the trunk -->
+            <ellipse
+              cx="196"
+              cy="340"
+              rx="86"
+              ry="12"
+              class="landscape__tree-contact"
+              filter="url(#oak-contact-blur)"
+            />
+
+            <!-- Thick trunk splitting into 3 main branches (stays still) -->
+            <path
+              class="landscape__trunk"
+              d="M174 342 C180 296 182 254 176 220 C152 198 118 180 88 168 L97 156 C128 168 158 184 180 202 C186 172 188 144 184 120 L202 120 C202 146 202 172 206 196 C230 178 264 162 298 152 L303 164 C268 176 234 192 212 216 C210 254 214 298 228 342 Z"
+            />
+            <path
+              class="landscape__trunk"
+              d="M188 190 C168 168 154 146 146 128 L156 124 C166 144 178 164 196 182 Z"
+            />
+
+            <!-- Asymmetric canopy with organic leafy edge (25 overlapping clusters in 4 shades) -->
+            <g filter="url(#oak-leafy-edge)">
+              <!-- Deep shadow base clusters -->
+              <g class="landscape__foliage-group landscape__foliage-group--a" filter="url(#oak-shadow-blur)">
+                <ellipse cx="102" cy="158" rx="64" ry="40" class="landscape__leaf-0" />
+                <ellipse cx="176" cy="154" rx="76" ry="44" class="landscape__leaf-0" />
+                <ellipse cx="268" cy="158" rx="72" ry="42" class="landscape__leaf-0" />
+                <ellipse cx="136" cy="120" rx="62" ry="42" class="landscape__leaf-0" />
+                <ellipse cx="228" cy="116" rx="68" ry="46" class="landscape__leaf-0" />
+              </g>
+
+              <!-- Lower-left & mid-left clusters -->
+              <g class="landscape__foliage-group landscape__foliage-group--b">
+                <ellipse cx="78" cy="136" rx="52" ry="36" class="landscape__leaf-1" />
+                <ellipse cx="116" cy="140" rx="54" ry="34" class="landscape__leaf-2" />
+                <ellipse cx="98" cy="112" rx="48" ry="32" class="landscape__leaf-2" />
+                <ellipse cx="136" cy="108" rx="46" ry="32" class="landscape__leaf-3" />
+              </g>
+
+              <!-- Center crown clusters -->
+              <g class="landscape__foliage-group landscape__foliage-group--c">
+                <ellipse cx="186" cy="126" rx="68" ry="42" class="landscape__leaf-1" />
+                <ellipse cx="164" cy="96" rx="58" ry="38" class="landscape__leaf-2" />
+                <ellipse cx="218" cy="90" rx="62" ry="40" class="landscape__leaf-2" />
+                <ellipse cx="188" cy="68" rx="56" ry="34" class="landscape__leaf-3" />
+                <ellipse cx="236" cy="74" rx="46" ry="28" class="landscape__leaf-3" />
+              </g>
+
+              <!-- Right sunlit & asymmetric spreading clusters -->
+              <g class="landscape__foliage-group landscape__foliage-group--d">
+                <ellipse cx="286" cy="136" rx="62" ry="38" class="landscape__leaf-1" />
+                <ellipse cx="322" cy="144" rx="46" ry="30" class="landscape__leaf-2" />
+                <ellipse cx="272" cy="112" rx="54" ry="34" class="landscape__leaf-2" />
+                <ellipse cx="312" cy="120" rx="42" ry="26" class="landscape__leaf-3" />
+                <ellipse cx="264" cy="94" rx="44" ry="26" class="landscape__leaf-3" />
+              </g>
+
+              <!-- Inner depth & upper rim highlights -->
+              <g class="landscape__foliage-group landscape__foliage-group--e">
+                <ellipse cx="144" cy="156" rx="44" ry="26" class="landscape__leaf-1" />
+                <ellipse cx="222" cy="154" rx="48" ry="28" class="landscape__leaf-1" />
+                <ellipse cx="196" cy="134" rx="46" ry="26" class="landscape__leaf-2" />
+                <ellipse cx="152" cy="78" rx="38" ry="24" class="landscape__leaf-3" />
+                <ellipse cx="204" cy="56" rx="40" ry="22" class="landscape__leaf-3" />
+                <ellipse cx="294" cy="106" rx="32" ry="18" class="landscape__leaf-3" />
+                <path
+                  class="landscape__tree-rim"
+                  d="M110 86 Q156 44 214 38 Q276 46 336 106"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- 5. Foreground Grass Clumps & Pale-Blue Flowers (populated by js/landscape.js) -->
+        <div class="landscape__layer landscape__layer--grass" data-landscape-depth="11">
+          <svg
+            id="landscape-grass-svg"
+            class="landscape__svg"
+            viewBox="0 0 1440 150"
+            preserveAspectRatio="xMidYMax slice"
+          >
+            <defs>
+              <!-- Wide, curved, tapering leaf blade symbols (never straight needles) -->
+              <symbol id="leaf-curve-l" viewBox="0 0 40 90">
+                <path d="M26 90 C25 60 16 32 2 6 C14 26 28 54 36 90 Z" />
+              </symbol>
+              <symbol id="leaf-curve-r" viewBox="0 0 40 90">
+                <path d="M6 90 C12 58 22 30 38 6 C26 28 18 56 16 90 Z" />
+              </symbol>
+              <symbol id="leaf-curve-m" viewBox="0 0 36 90">
+                <path d="M12 90 C14 58 18 32 28 8 C22 32 21 58 24 90 Z" />
+              </symbol>
+              <symbol id="meadow-flower" viewBox="0 0 16 16">
+                <circle cx="8" cy="4.2" r="2.6" />
+                <circle cx="11.6" cy="6.8" r="2.6" />
+                <circle cx="10.2" cy="11" r="2.6" />
+                <circle cx="5.8" cy="11" r="2.6" />
+                <circle cx="4.4" cy="6.8" r="2.6" />
+                <circle cx="8" cy="8" r="2.1" fill="#fff7d6" />
+              </symbol>
+            </defs>
+            <g id="grass-row-back" class="landscape__grass-group"></g>
+            <g id="grass-row-front" class="landscape__grass-group"></g>
+            <g id="grass-flowers" class="landscape__grass-group"></g>
+          </svg>
+        </div>
+
+        <!-- Floating golden pollen specks (light) & fireflies (dark) -->
+        <div id="landscape-particles" class="landscape__particles"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bottom-Right Ambient Music Control -->
+  <div class="audio-controls" id="audio-controls">
+    <div class="music-control" id="music-control">
+      <div class="music-volume-popover">
+        <input
+          type="range"
+          id="music-volume"
+          class="music-volume-slider"
+          min="0"
+          max="100"
+          value="25"
+          aria-label="Music volume"
+        />
+      </div>
+
+      <button
+        type="button"
+        id="music-toggle"
+        class="music-toggle"
+        aria-pressed="false"
+        aria-label="Play background music"
+      >
+        <svg
+          class="music-toggle__svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <!-- Music note -->
+          <path d="M9 18V5l8-2v10"></path>
+          <circle cx="6.5" cy="18" r="2.5"></circle>
+          <!-- Animated equalizer bars (visible when playing) -->
+          <g class="music-toggle__bars" fill="currentColor" stroke="none">
+            <rect class="music-toggle__bar music-toggle__bar--1" x="15" y="13" width="1.8" height="7" rx="0.9"></rect>
+            <rect class="music-toggle__bar music-toggle__bar--2" x="18" y="10" width="1.8" height="10" rx="0.9"></rect>
+            <rect class="music-toggle__bar music-toggle__bar--3" x="21" y="14" width="1.8" height="6" rx="0.9"></rect>
+          </g>
+          <!-- Diagonal slash (visible when paused) -->
+          <line class="music-toggle__slash" x1="3" y1="3" x2="21" y2="21"></line>
+        </svg>
+      </button>
+
+      <span class="music-tooltip" id="music-tooltip" role="tooltip">Music: off</span>
+    </div>
+  </div>
+
+  <!-- Background Music Tracks (preload="metadata", no autoplay) -->
+  <audio
+    id="music-night"
+    src="assets/audio/night-ambient.mp3.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+  <audio
+    id="music-evening"
+    src="assets/audio/evening-ambient.mp3.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+  <!-- Custom Star Cursor & Particle Effects Layers -->
+  <div id="cursor-effects" class="cursor-effects" aria-hidden="true"></div>
+  <div id="star-cursor" class="star-cursor" aria-hidden="true">
+    <div class="star-cursor__offset">
+      <div class="star-cursor__scale">
+        <div class="star-cursor__spin">
+          <div class="star-cursor__twinkle">
+            <svg
+              class="star-cursor__svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 2.2 L14.8 8.4 L21.4 9.2 L16.5 13.7 L17.8 20.3 L12 17 L6.2 20.3 L7.5 13.7 L2.6 9.2 L9.2 8.4 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
