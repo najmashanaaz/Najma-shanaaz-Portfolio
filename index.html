@@ -437,27 +437,36 @@
               <a class="hero__btn hero__btn--primary" href="#projects">
                 View Projects
               </a>
-              <a
-                class="hero__btn hero__btn--secondary"
-                href="assets/Najma_Shanaaz_Resume.pdf"
-                download
-              >
-                <svg
-                  class="hero__btn-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
+              <span class="hero__resume-wrap">
+                <a
+                  id="hero-resume-btn"
+                  class="hero__btn hero__btn--secondary"
+                  href="assets/Najma_Shanaaz_Resume.pdf.pdf"
+                  download="Najma_Shanaaz_Resume.pdf"
                 >
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                <span>Download Resume</span>
-              </a>
+                  <svg
+                    class="hero__btn-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download Resume</span>
+                </a>
+                <span
+                  id="hero-resume-tooltip"
+                  class="hero__resume-tooltip"
+                  role="status"
+                  aria-live="polite"
+                >Resume not found</span>
+              </span>
               <a class="hero__btn hero__btn--ghost" href="#contact">
                 Contact Me
               </a>

@@ -122,6 +122,51 @@
   }
 
   /* ------------------------------------------------------------------------
+     Resume Download Availability Check (non-blocking)
+     ------------------------------------------------------------------------ */
+
+  function setupResumeDownload() {
+    var btn = document.getElementById("hero-resume-btn");
+    var tooltip = document.getElementById("hero-resume-tooltip");
+    if (!btn || !tooltip) {
+      return;
+    }
+
+    var resumeMissing = false;
+    var hideTimer = 0;
+    var href = btn.getAttribute("href");
+
+    if (
+      href &&
+      window.fetch &&
+      (window.location.protocol === "http:" || window.location.protocol === "https:")
+    ) {
+      window
+        .fetch(href, { method: "HEAD" })
+        .then(function (res) {
+          if (!res.ok) {
+            resumeMissing = true;
+          }
+        })
+        .catch(function () {
+          // Leave resumeMissing false on network/offline errors so native click proceeds
+        });
+    }
+
+    btn.addEventListener("click", function (event) {
+      if (!resumeMissing) {
+        return;
+      }
+      event.preventDefault();
+      tooltip.classList.add("is-visible");
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        tooltip.classList.remove("is-visible");
+      }, 2200);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Initialization & Lifecycle
      ------------------------------------------------------------------------ */
 
@@ -129,6 +174,7 @@
     roleTextEl = document.getElementById("hero-role-text");
 
     setupAvatarFallback();
+    setupResumeDownload();
     startTypewriter();
 
     document.addEventListener("visibilitychange", function () {

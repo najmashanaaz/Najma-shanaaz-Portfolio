@@ -198,6 +198,39 @@
   border-color: var(--glass-border);
 }
 
+.hero__resume-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hero__resume-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(6, 16, 46, 0.92);
+  border: 1px solid var(--glass-border);
+  color: #e8efff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+[data-theme="light"] .hero__resume-tooltip {
+  background: rgba(255, 250, 246, 0.96);
+  color: #2a1838;
+}
+
+.hero__resume-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 /* Social Links */
 .hero__socials {
   display: flex;

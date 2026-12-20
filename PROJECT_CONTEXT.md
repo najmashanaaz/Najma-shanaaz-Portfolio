@@ -1,0 +1,52 @@
+# Project Context — Najma Shanaaz S Portfolio
+
+## Overview & Stack
+- **Owner**: Najma Shanaaz S (final-year B.Sc. Computer Science student from Chennai — Python, AI/ML, full-stack, UI/UX).
+- **Stack**: Plain HTML, CSS, and vanilla JavaScript only. No frameworks, no Tailwind, no npm, no build step.
+- **Deployment**: Must run via `file://` (`index.html`), local server, and GitHub Pages (`https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/`).
+  - **All paths must be relative** (no leading `/`) and **match exact file casing**.
+
+## Rules for Future Tasks
+1. Read `PROJECT_CONTEXT.md` first; change only the files the task names.
+2. Keep plain HTML, CSS, and vanilla JS; keep all paths relative.
+3. Keep both `dark` and `light` themes working with WCAG AA contrast.
+4. Animate only `transform` and `opacity`; respect `prefers-reduced-motion`.
+5. **Do not re-add intentionally removed features**: hero stats strip, hero "Scroll" indicator, click sound toggle/audio, footer music credit line, or background mountains.
+
+## Design Direction & Architecture
+- **Themes**: `<html data-theme="dark|light">`, driven by CSS variables in `css/variables.css`, 600–700ms crossfades, no flash on load (inline `<head>` script), persisted in `localStorage("portfolio-theme")`.
+  - `dark`: Late-night starry sky (`#020617` → `#12307a`), twinkling canvas stars, 7 round bright stars, 5 drifting cumulus clouds, shooting stars.
+  - `light`: Evening sky (`#5b6aa8` → `#c9a0b9` → `#ffb98a`), horizon glow, 2 faint stars, 5 blurred warm clouds.
+- **Sky & Landscape**: `#sky` is fixed (`z-index: -1`) behind all content. Grassland (hills, left oak tree, swaying grass tufts, pale-blue flowers, fireflies/pollen) lives **only** inside `<footer id="landscape-footer">`.
+- **Typography & Glass**: `Fraunces` (headings, `--font-heading`) and `DM Sans` (body, `--font-body`). Glass cards use `var(--glass-bg)`, `var(--glass-border)`, `backdrop-filter: blur(14px)` + `-webkit-backdrop-filter: blur(14px)`.
+- **Sections (nav order)**: `About` (`#about`), `Work` (`#work`), `Education` (`#education`), `Projects` (`#projects`), `Skills` (`#skills`), `Highlights` (`#highlights`), `Contact` (`#contact`).
+
+## File Map
+- `index.html` — Single-page markup, inline pre-paint theme script, sections, footer, `<audio>`, custom cursor.
+- `404.html` — Standalone glassmorphic 404 page.
+- `css/`
+  - `variables.css` — Theme tokens (`--sky-*`, `--text`, `--accent`, `--accent-text`, `--glass-*`, landscape palette).
+  - `base.css` — Reset, typography, `.skip-link`, `.sr-only`, `.theme-toggle`, `.site-footer__pill`, reduced-motion rules.
+  - `sky.css` / `landscape.css` — Fixed sky backdrop and footer-only grassland.
+  - `navbar.css` — Floating glass pill navbar, mobile horizontal strip, sliding `.navbar__indicator`.
+  - `hero.css`, `work.css`, `education.css`, `projects.css`, `skills.css`, `highlights.css`, `contact.css` — Section styles.
+  - `cursor.css` — Fine-pointer star cursor, trail sparkles, click bursts.
+  - `music.css` — Fixed bottom-right `.audio-controls`, equalizer button, volume popover.
+- `js/` (IIFEs exposing `window.Portfolio*`, initialized in `js/main.js` on `DOMContentLoaded`)
+  - `main.js` — `window.Portfolio.prefersReducedMotion()` and module bootstrapper.
+  - `theme.js` — `PortfolioTheme` (toggle, `localStorage`, `meta[name="theme-color"]`).
+  - `sky.js` — `PortfolioSky` (220-star canvas, shooting stars, mouse parallax).
+  - `landscape.js` — `PortfolioLandscape` (scroll reveal, seeded grass/flowers, particles, wind gusts).
+  - `navbar.js` — `PortfolioNavbar` (`.scrolled`, `IntersectionObserver` active link, indicator).
+  - `hero.js` — `PortfolioHero` (typewriter roles, avatar fallback).
+  - `work.js`, `education.js`, `projects.js`, `contact.js` — Scroll reveals, timeline progress, placeholder links, email copy.
+  - `skills.js` — `PortfolioSkills` (spring-repulsion physics, collisions, sparkles, keyboard focus lock).
+  - `highlights.js` — `PortfolioHighlights` (rAF marquee, pop-out, drag, pause toggle).
+  - `cursor.js` — `PortfolioCursor` (star cursor, trail, leaf-dust click burst).
+  - `music.js` — `PortfolioMusic` (plain `<audio>` + synchronous `play()` for Brave, theme crossfade, volume).
+- `assets/` — `favicon.svg`, `Najma_Shanaaz_Resume.pdf.pdf`, `profile/profile.jpg.jpeg`, `audio/`, `highlights/`, `skills/` (16 SVGs).
+
+## Conventions
+- **JS Modules**: Plain IIFEs (`(function () { "use strict"; ... window.PortfolioX = { init: init }; })();`) registered in `js/main.js`.
+- **Adding a Highlight**: Edit the `HIGHLIGHTS_DATA` array under `// EDIT YOUR HIGHLIGHTS HERE` in `js/highlights.js` (`title`, `info`, `image`, `type`: `"event"|"award"|"paper"`, optional `ariaLabel`, `details`), and place `highlight-N.jpg` in `assets/highlights/`.
+- **Adding a Project**: Duplicate a `<li class="projects-grid__item">` block in `index.html` under `#projects` (`.project-card__label`, optional `.project-card__status`, `.project-card__title`, `.project-card__subtitle`, `.project-card__desc`, `.project-card__links`). Placeholder `href="#"` links are automatically styled/prevented by `js/projects.js`.
