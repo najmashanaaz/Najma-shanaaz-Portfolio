@@ -39,7 +39,7 @@
   - `landscape.js` — `PortfolioLandscape` (scroll reveal, seeded grass/flowers, particles, wind gusts).
   - `navbar.js` — `PortfolioNavbar` (`.scrolled`, `IntersectionObserver` active link, indicator).
   - `hero.js` — `PortfolioHero` (typewriter roles, avatar fallback).
-  - `work.js` — `PortfolioWork` (scroll reveals, timeline progress, Design Lead "See my work" gallery modal `#work-gallery-modal`).
+  - `work.js` — `PortfolioWork` (scroll reveals, timeline progress, Design Lead "See my work" gallery modal `#work-gallery-modal`, and "Check their social" placeholder link `#shebuilds-social-link`).
   - `education.js`, `projects.js`, `contact.js` — Scroll reveals, placeholder links, email copy.
   - `skills.js` — `PortfolioSkills` (spring-repulsion physics, collisions, sparkles, keyboard focus lock).
   - `highlights.js` — `PortfolioHighlights` (rAF marquee, pop-out, drag, pause toggle).

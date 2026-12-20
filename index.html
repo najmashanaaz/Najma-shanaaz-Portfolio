@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Portfolio of Najma Shanaaz S — final-year B.Sc. Computer Science student specializing in Python, AI/ML, full-stack development, and UI/UX design from Chennai, India."
-  />
+  <meta name="description"
+    content="Portfolio of Najma Shanaaz S — final-year B.Sc. Computer Science student specializing in Python, AI/ML, full-stack development, and UI/UX design from Chennai, India." />
   <meta name="theme-color" content="#020617" />
   <title>Najma Shanaaz S — Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -14,18 +13,11 @@
   <!-- Open Graph metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Najma Shanaaz S — Portfolio" />
-  <meta
-    property="og:description"
-    content="Final-year B.Sc. Computer Science student from Chennai, India — Python, AI/ML, full-stack development, and UI/UX design."
-  />
-  <meta
-    property="og:url"
-    content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/"
-  />
-  <meta
-    property="og:image"
-    content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/assets/profile/profile.jpg.jpeg"
-  />
+  <meta property="og:description"
+    content="Final-year B.Sc. Computer Science student from Chennai, India — Python, AI/ML, full-stack development, and UI/UX design." />
+  <meta property="og:url" content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/" />
+  <meta property="og:image"
+    content="https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/assets/profile/profile.jpg.jpeg" />
 
   <!-- Set initial theme before first paint to prevent flash of wrong theme -->
   <script>
@@ -60,15 +52,10 @@
   <!-- Google Fonts: Fraunces (headings) & DM Sans (body/UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="preload"
-    as="style"
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap"
-  />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap"
-  />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" />
 
   <!-- Stylesheets (relative paths for local file:// and GitHub Pages) -->
   <link rel="stylesheet" href="css/variables.css" />
@@ -102,6 +89,7 @@
   <script defer src="js/music.js"></script>
   <script defer src="js/main.js"></script>
 </head>
+
 <body>
   <!-- Full-page animated sky backdrop -->
   <div id="sky" class="sky" aria-hidden="true">
@@ -126,21 +114,9 @@
         <svg class="sky-svg-defs" width="0" height="0" focusable="false">
           <defs>
             <filter id="night-cumulus-filter" x="-20%" y="-25%" width="140%" height="150%">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.012"
-                numOctaves="2"
-                seed="11"
-                result="noise"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="noise"
-                scale="10"
-                xChannelSelector="R"
-                yChannelSelector="G"
-                result="displaced"
-              />
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="11" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G"
+                result="displaced" />
               <feGaussianBlur in="displaced" stdDeviation="2.5" />
             </filter>
             <filter id="night-rim-blur" x="-20%" y="-40%" width="140%" height="180%">
@@ -167,13 +143,10 @@
             <g filter="url(#night-cumulus-filter)">
               <path
                 d="M66 138 C46 138 38 122 52 108 C64 96 86 98 98 104 C104 78 134 64 162 72 C176 42 222 26 266 36 C288 18 338 22 356 54 C386 48 416 66 420 92 C448 86 480 96 492 114 C506 126 496 140 474 140 C360 144 180 144 66 138 Z"
-                fill="url(#night-cumulus-grad)"
-              />
+                fill="url(#night-cumulus-grad)" />
               <path
                 d="M158 70 C178 42 222 28 266 36 C288 20 336 24 354 54 C332 42 296 36 264 46 C224 40 188 54 158 70 Z"
-                fill="url(#night-rim-fade)"
-                filter="url(#night-rim-blur)"
-              />
+                fill="url(#night-rim-fade)" filter="url(#night-rim-blur)" />
             </g>
           </svg>
         </div>
@@ -184,13 +157,10 @@
             <g filter="url(#night-cumulus-filter)">
               <path
                 d="M62 132 C44 132 38 116 54 104 C68 92 92 94 104 100 C114 74 144 62 172 70 C190 40 236 26 278 38 C306 24 346 34 360 60 C388 56 416 74 422 96 C448 94 472 106 476 122 C478 134 464 136 446 136 C330 138 168 138 62 132 Z"
-                fill="url(#night-cumulus-grad)"
-              />
+                fill="url(#night-cumulus-grad)" />
               <path
                 d="M170 68 C192 40 236 28 278 38 C304 26 344 36 358 60 C334 48 300 42 272 48 C234 42 198 52 170 68 Z"
-                fill="url(#night-rim-fade)"
-                filter="url(#night-rim-blur)"
-              />
+                fill="url(#night-rim-fade)" filter="url(#night-rim-blur)" />
             </g>
           </svg>
         </div>
@@ -201,13 +171,10 @@
             <g filter="url(#night-cumulus-filter)">
               <path
                 d="M46 106 C32 106 28 94 40 84 C52 74 70 76 80 80 C88 60 114 50 136 56 C152 34 190 24 224 34 C246 28 274 40 282 60 C306 58 328 70 334 86 C340 98 330 108 312 108 C226 110 124 110 46 106 Z"
-                fill="url(#night-cumulus-grad)"
-              />
+                fill="url(#night-cumulus-grad)" />
               <path
                 d="M134 56 C152 34 190 26 224 34 C244 30 270 40 280 58 C258 48 234 44 214 44 C184 40 158 46 134 56 Z"
-                fill="url(#night-rim-fade)"
-                filter="url(#night-rim-blur)"
-              />
+                fill="url(#night-rim-fade)" filter="url(#night-rim-blur)" />
             </g>
           </svg>
         </div>
@@ -218,13 +185,10 @@
             <g filter="url(#night-cumulus-filter)">
               <path
                 d="M42 98 C30 98 26 86 38 78 C50 70 68 72 78 76 C88 56 112 46 134 52 C152 32 186 24 214 34 C236 30 258 44 264 62 C284 62 302 74 304 88 C306 98 294 102 278 102 C198 104 110 102 42 98 Z"
-                fill="url(#night-cumulus-grad)"
-              />
+                fill="url(#night-cumulus-grad)" />
               <path
                 d="M132 52 C152 32 186 26 214 34 C234 32 254 44 262 60 C242 48 220 44 198 44 C174 40 152 44 132 52 Z"
-                fill="url(#night-rim-fade)"
-                filter="url(#night-rim-blur)"
-              />
+                fill="url(#night-rim-fade)" filter="url(#night-rim-blur)" />
             </g>
           </svg>
         </div>
@@ -235,13 +199,10 @@
             <g filter="url(#night-cumulus-filter)">
               <path
                 d="M34 66 C22 66 20 56 32 50 C48 44 68 46 82 48 C98 34 132 28 164 34 C190 26 226 30 246 44 C268 44 288 50 292 60 C294 68 282 70 266 70 C190 70 102 70 34 66 Z"
-                fill="url(#night-cumulus-grad)"
-              />
+                fill="url(#night-cumulus-grad)" />
               <path
                 d="M108 38 C134 30 166 28 194 32 C214 30 232 34 244 44 C220 38 194 38 166 38 C142 36 124 36 108 38 Z"
-                fill="url(#night-rim-fade)"
-                filter="url(#night-rim-blur)"
-              />
+                fill="url(#night-rim-fade)" filter="url(#night-rim-blur)" />
             </g>
           </svg>
         </div>
@@ -359,24 +320,12 @@
 
       <!-- Far right: ThemeToggle pill button -->
       <div class="navbar__actions">
-        <button
-          type="button"
-          id="theme-toggle"
-          class="theme-toggle"
-          aria-pressed="false"
-          aria-label="Switch to evening light theme"
-        >
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false"
+          aria-label="Switch to evening light theme">
           <span class="theme-toggle__icons" aria-hidden="true">
             <!-- Sun icon (Feather/Lucide style) -->
-            <svg
-              class="theme-toggle__icon theme-toggle__icon--sun"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+            <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2"></path>
               <path d="M12 20v2"></path>
@@ -389,15 +338,8 @@
             </svg>
 
             <!-- Moon icon (Feather/Lucide style) -->
-            <svg
-              class="theme-toggle__icon theme-toggle__icon--moon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+            <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
           </span>
@@ -426,11 +368,14 @@
               <span class="sr-only">
                 Python Developer, AI &amp; ML Enthusiast, Data Analytics Intern, UI/UX Designer
               </span>
-              <span id="hero-role-text" class="hero__role-text" aria-hidden="true">Python Developer</span><span class="hero__cursor" aria-hidden="true"></span>
+              <span id="hero-role-text" class="hero__role-text" aria-hidden="true">Python Developer</span><span
+                class="hero__cursor" aria-hidden="true"></span>
             </p>
 
             <p class="hero__intro hero__stagger" style="--stagger: 4">
-              Final-year B.Sc. Computer Science student from Chennai, passionate about software development, digital transformation, and AI solutions. I build full-stack apps, AI-powered tools, and clean, thoughtful interfaces.
+              Final-year B.Sc. Computer Science student from Chennai, passionate about software development, digital
+              transformation, and AI solutions. I build full-stack apps, AI-powered tools, and clean, thoughtful
+              interfaces.
             </p>
 
             <div class="hero__actions hero__stagger" style="--stagger: 5">
@@ -438,34 +383,18 @@
                 View Projects
               </a>
               <span class="hero__resume-wrap">
-                <a
-                  id="hero-resume-btn"
-                  class="hero__btn hero__btn--secondary"
-                  href="assets/resume.pdf"
-                  download="Najma_Shanaaz_Resume.pdf"
-                >
-                  <svg
-                    class="hero__btn-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
+                <a id="hero-resume-btn" class="hero__btn hero__btn--secondary" href="assets/resume.pdf"
+                  download="Najma_Shanaaz_Resume.pdf">
+                  <svg class="hero__btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
                   </svg>
                   <span>Download Resume</span>
                 </a>
-                <span
-                  id="hero-resume-tooltip"
-                  class="hero__resume-tooltip"
-                  role="status"
-                  aria-live="polite"
-                >Resume not found</span>
+                <span id="hero-resume-tooltip" class="hero__resume-tooltip" role="status" aria-live="polite">Resume not
+                  found</span>
               </span>
               <a class="hero__btn hero__btn--ghost" href="#contact">
                 Contact Me
@@ -473,63 +402,30 @@
             </div>
 
             <div class="hero__socials hero__stagger" style="--stagger: 6">
-              <a
-                class="hero__social"
-                href="https://github.com/najmashanaaz"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <a class="hero__social" href="https://github.com/najmashanaaz" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                  </path>
                   <path d="M9 18c-4.51 2-5-2-7-2"></path>
                 </svg>
               </a>
 
-              <a
-                class="hero__social"
-                href="https://www.linkedin.com/in/najma-shanaaz-83a262311/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+              <a class="hero__social" href="https://www.linkedin.com/in/najma-shanaaz-83a262311/" target="_blank"
+                rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect width="4" height="12" x="2" y="9"></rect>
                   <circle cx="4" cy="4" r="2"></circle>
                 </svg>
               </a>
 
-              <a
-                class="hero__social"
-                href="mailto:najmashanaaz@gmail.com"
-                aria-label="Email Najma Shanaaz"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+              <a class="hero__social" href="mailto:najmashanaaz@gmail.com" aria-label="Email Najma Shanaaz">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
@@ -541,16 +437,9 @@
           <div class="hero__media hero__stagger" style="--stagger: 2">
             <div class="hero__avatar-float">
               <div class="hero__avatar" id="hero-avatar">
-                <img
-                  id="hero-avatar-img"
-                  class="hero__avatar-img"
-                  src="assets/profile/profile.jpg.jpeg"
-                  alt="Najma Shanaaz S"
-                  width="340"
-                  height="425"
-                  decoding="async"
-                  onerror="this.closest('.hero__avatar').classList.add('is-fallback')"
-                />
+                <img id="hero-avatar-img" class="hero__avatar-img" src="assets/profile/profile.jpg.jpeg"
+                  alt="Najma Shanaaz S" width="340" height="425" decoding="async"
+                  onerror="this.closest('.hero__avatar').classList.add('is-fallback')" />
                 <span class="hero__avatar-fallback" aria-hidden="true">NS</span>
               </div>
             </div>
@@ -633,28 +522,28 @@
               <li class="work-chip">Branding</li>
             </ul>
             <div class="work-card__actions">
-              <button
-                type="button"
-                id="design-gallery-trigger"
-                class="work-card__gallery-btn"
-                aria-haspopup="dialog"
-                aria-label="See my design work, opens a photo gallery"
-              >
-                <span class="work-card__gallery-btn-text">See my work</span>
-                <svg
-                  class="work-card__gallery-arrow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
+              <button type="button" id="design-gallery-trigger" class="work-card__gallery-btn" aria-haspopup="dialog"
+                aria-label="See my design work, opens a photo gallery">
+                <svg class="work-card__action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
+                  <circle cx="9" cy="9" r="2"></circle>
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
                 </svg>
+                <span>See my work</span>
               </button>
+
+              <a id="shebuilds-social-link" class="work-card__social-link"
+                href="https://www.instagram.com/shebuilds_chennai/"
+                aria-label="SheBuilds on Instagram, opens in a new tab">
+                <svg class="work-card__action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Check their social</span>
+              </a>
             </div>
           </article>
         </li>
@@ -671,16 +560,8 @@
       <div class="edu-box edu-card">
         <ul class="edu-list">
           <li class="edu-row">
-            <svg
-              class="edu-row__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg class="edu-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
               <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
             </svg>
@@ -699,16 +580,8 @@
           </li>
 
           <li class="edu-row">
-            <svg
-              class="edu-row__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+            <svg class="edu-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
               <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
             </svg>
@@ -803,11 +676,7 @@
                 Demo
               </a>
               <!-- TODO: add source link -->
-              <a
-                class="project-card__link"
-                href="#"
-                aria-label="The Focus Zone source code"
-              >
+              <a class="project-card__link" href="#" aria-label="The Focus Zone source code">
                 Source
               </a>
             </nav>
@@ -832,54 +701,26 @@
             <ul class="skills-grid">
               <li class="skills-tile" tabindex="0" aria-label="HTML5" style="--tile-stagger: 0">
                 <span class="skills-tile__inner" style="--idle-dur: 3.8s; --idle-delay: -0.4s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/html5.svg"
-                    alt="HTML5"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/html5.svg" alt="HTML5" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="CSS3" style="--tile-stagger: 1">
                 <span class="skills-tile__inner" style="--idle-dur: 4.3s; --idle-delay: -1.7s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/css3.svg"
-                    alt="CSS3"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/css3.svg" alt="CSS3" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="JavaScript" style="--tile-stagger: 2">
                 <span class="skills-tile__inner" style="--idle-dur: 3.5s; --idle-delay: -2.3s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/javascript.svg"
-                    alt="JavaScript"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/javascript.svg" alt="JavaScript" width="38"
+                    height="38" loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="React" style="--tile-stagger: 3">
                 <span class="skills-tile__inner" style="--idle-dur: 4.6s; --idle-delay: -0.9s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/react.svg"
-                    alt="React"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/react.svg" alt="React" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
             </ul>
@@ -891,106 +732,50 @@
             <ul class="skills-grid skills-grid--backend">
               <li class="skills-tile" tabindex="0" aria-label="Python" style="--tile-stagger: 4">
                 <span class="skills-tile__inner" style="--idle-dur: 4.1s; --idle-delay: -1.2s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/python.svg"
-                    alt="Python"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/python.svg" alt="Python" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="C" style="--tile-stagger: 5">
                 <span class="skills-tile__inner" style="--idle-dur: 3.7s; --idle-delay: -2.8s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/c.svg"
-                    alt="C"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/c.svg" alt="C" width="38" height="38" loading="lazy"
+                    decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="C++" style="--tile-stagger: 6">
                 <span class="skills-tile__inner" style="--idle-dur: 4.5s; --idle-delay: -0.6s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/cplusplus.svg"
-                    alt="C++"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/cplusplus.svg" alt="C++" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="MySQL" style="--tile-stagger: 7">
                 <span class="skills-tile__inner" style="--idle-dur: 3.9s; --idle-delay: -1.9s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/mysql.svg"
-                    alt="MySQL"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/mysql.svg" alt="MySQL" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="PostgreSQL" style="--tile-stagger: 8">
                 <span class="skills-tile__inner" style="--idle-dur: 4.7s; --idle-delay: -3.1s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/postgresql.svg"
-                    alt="PostgreSQL"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/postgresql.svg" alt="PostgreSQL" width="38"
+                    height="38" loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="Git" style="--tile-stagger: 9">
                 <span class="skills-tile__inner" style="--idle-dur: 3.6s; --idle-delay: -1.4s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/git.svg"
-                    alt="Git"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/git.svg" alt="Git" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="GitHub" style="--tile-stagger: 10">
                 <span class="skills-tile__inner" style="--idle-dur: 4.2s; --idle-delay: -2.5s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/github.svg"
-                    alt="GitHub"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/github.svg" alt="GitHub" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="Render" style="--tile-stagger: 11">
                 <span class="skills-tile__inner" style="--idle-dur: 4.4s; --idle-delay: -0.2s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/render.svg"
-                    alt="Render"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/render.svg" alt="Render" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
             </ul>
@@ -1002,64 +787,26 @@
             <ul class="skills-grid">
               <li class="skills-tile" tabindex="0" aria-label="Figma" style="--tile-stagger: 12">
                 <span class="skills-tile__inner" style="--idle-dur: 4.0s; --idle-delay: -1.1s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/figma.svg"
-                    alt="Figma"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/figma.svg" alt="Figma" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
               <li class="skills-tile" tabindex="0" aria-label="Canva" style="--tile-stagger: 13">
                 <span class="skills-tile__inner" style="--idle-dur: 3.7s; --idle-delay: -2.2s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/canva.svg"
-                    alt="Canva"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/canva.svg" alt="Canva" width="38" height="38"
+                    loading="lazy" decoding="async" />
                 </span>
               </li>
-              <li
-                class="skills-tile"
-                tabindex="0"
-                aria-label="Adobe Photoshop"
-                style="--tile-stagger: 14"
-              >
+              <li class="skills-tile" tabindex="0" aria-label="Adobe Photoshop" style="--tile-stagger: 14">
                 <span class="skills-tile__inner" style="--idle-dur: 4.5s; --idle-delay: -0.7s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/photoshop.svg"
-                    alt="Adobe Photoshop"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/photoshop.svg" alt="Adobe Photoshop" width="38"
+                    height="38" loading="lazy" decoding="async" />
                 </span>
               </li>
-              <li
-                class="skills-tile"
-                tabindex="0"
-                aria-label="Adobe Illustrator"
-                style="--tile-stagger: 15"
-              >
+              <li class="skills-tile" tabindex="0" aria-label="Adobe Illustrator" style="--tile-stagger: 15">
                 <span class="skills-tile__inner" style="--idle-dur: 3.9s; --idle-delay: -2.9s">
-                  <img
-                    class="skills-tile__img"
-                    src="assets/skills/illustrator.svg"
-                    alt="Adobe Illustrator"
-                    width="38"
-                    height="38"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <img class="skills-tile__img" src="assets/skills/illustrator.svg" alt="Adobe Illustrator" width="38"
+                    height="38" loading="lazy" decoding="async" />
                 </span>
               </li>
             </ul>
@@ -1073,28 +820,15 @@
       <header class="highlights__header">
         <h2 id="highlights-heading" class="highlights__title">Highlights</h2>
         <p class="highlights__subtitle">Moments I'm proud of.</p>
-        <button
-          type="button"
-          id="highlights-toggle"
-          class="highlights__toggle"
-          aria-pressed="false"
-          aria-label="Pause highlights"
-        >
-          <svg
-            class="highlights__toggle-icon highlights__toggle-icon--pause"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
+        <button type="button" id="highlights-toggle" class="highlights__toggle" aria-pressed="false"
+          aria-label="Pause highlights">
+          <svg class="highlights__toggle-icon highlights__toggle-icon--pause" viewBox="0 0 24 24" fill="currentColor"
+            aria-hidden="true">
             <rect x="6" y="4" width="4" height="16" rx="1"></rect>
             <rect x="14" y="4" width="4" height="16" rx="1"></rect>
           </svg>
-          <svg
-            class="highlights__toggle-icon highlights__toggle-icon--play"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-          >
+          <svg class="highlights__toggle-icon highlights__toggle-icon--play" viewBox="0 0 24 24" fill="currentColor"
+            aria-hidden="true">
             <polygon points="6 4 20 12 6 20 6 4"></polygon>
           </svg>
         </button>
@@ -1116,21 +850,10 @@
 
       <div class="contact-box">
         <div class="contact-box__cta-wrap">
-          <a
-            class="contact-cta"
-            href="mailto:najmashanaaz@gmail.com?subject=Hello%20Najma"
-            aria-label="Say Hello via email"
-          >
-            <svg
-              class="contact-cta__icon"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+          <a class="contact-cta" href="mailto:najmashanaaz@gmail.com?subject=Hello%20Najma"
+            aria-label="Say Hello via email">
+            <svg class="contact-cta__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
@@ -1140,20 +863,10 @@
 
         <ul class="contact-list">
           <li class="contact-item" style="--contact-stagger: 0">
-            <a
-              class="contact-row"
-              href="mailto:najmashanaaz@gmail.com"
-              aria-label="Email najmashanaaz@gmail.com"
-            >
+            <a class="contact-row" href="mailto:najmashanaaz@gmail.com" aria-label="Email najmashanaaz@gmail.com">
               <span class="contact-row__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
@@ -1164,35 +877,14 @@
               </span>
             </a>
 
-            <button
-              type="button"
-              id="copy-email-btn"
-              class="contact-copy"
-              aria-label="Copy email address"
-            >
-              <svg
-                class="contact-copy__icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+            <button type="button" id="copy-email-btn" class="contact-copy" aria-label="Copy email address">
+              <svg class="contact-copy__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
                 <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
               </svg>
-              <svg
-                class="contact-copy__check"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
+              <svg class="contact-copy__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
               <span class="contact-copy__tooltip" aria-hidden="true">Copied!</span>
@@ -1201,23 +893,13 @@
           </li>
 
           <li class="contact-item" style="--contact-stagger: 1">
-            <a
-              class="contact-row"
-              href="tel:+918148617268"
-              aria-label="Call +91 81486 17268"
-            >
+            <a class="contact-row" href="tel:+918148617268" aria-label="Call +91 81486 17268">
               <span class="contact-row__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                  ></path>
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                  </path>
                 </svg>
               </span>
               <span class="contact-row__text">
@@ -1228,25 +910,14 @@
           </li>
 
           <li class="contact-item" style="--contact-stagger: 2">
-            <a
-              class="contact-row"
-              href="https://github.com/najmashanaaz"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile najmashanaaz"
-            >
+            <a class="contact-row" href="https://github.com/najmashanaaz" target="_blank" rel="noopener noreferrer"
+              aria-label="GitHub profile najmashanaaz">
               <span class="contact-row__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <path
-                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
-                  ></path>
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4">
+                  </path>
                   <path d="M9 18c-4.51 2-5-2-7-2"></path>
                 </svg>
               </span>
@@ -1258,25 +929,12 @@
           </li>
 
           <li class="contact-item" style="--contact-stagger: 3">
-            <a
-              class="contact-row"
-              href="https://www.linkedin.com/in/najma-shanaaz-83a262311/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile Najma Shanaaz"
-            >
+            <a class="contact-row" href="https://www.linkedin.com/in/najma-shanaaz-83a262311/" target="_blank"
+              rel="noopener noreferrer" aria-label="LinkedIn profile Najma Shanaaz">
               <span class="contact-row__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                  ></path>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                   <rect width="4" height="12" x="2" y="9"></rect>
                   <circle cx="4" cy="4" r="2"></circle>
                 </svg>
@@ -1291,14 +949,8 @@
           <li class="contact-item contact-item--full" style="--contact-stagger: 4">
             <div class="contact-row">
               <span class="contact-row__icon" aria-hidden="true">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
                   <circle cx="12" cy="10" r="3"></circle>
                 </svg>
@@ -1329,33 +981,22 @@
         <!-- 1. Far Hills -->
         <div class="landscape__layer landscape__layer--far" data-landscape-depth="4">
           <svg class="landscape__svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
-            <path
-              class="landscape__far-hill"
-              d="M0 260 L0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122 L1440 260 Z"
-            />
-            <path
-              class="landscape__rim"
-              d="M0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122"
-              opacity="0.4"
-            />
+            <path class="landscape__far-hill"
+              d="M0 260 L0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122 L1440 260 Z" />
+            <path class="landscape__rim"
+              d="M0 132 Q180 108 380 126 Q580 144 790 116 Q1020 92 1240 120 Q1360 130 1440 122" opacity="0.4" />
           </svg>
         </div>
 
         <!-- 2. Distant Valley & Reflective Water Glints (no small trees) -->
         <div class="landscape__layer landscape__layer--distant" data-landscape-depth="5.5">
           <svg class="landscape__svg" viewBox="0 0 1440 260" preserveAspectRatio="none">
-            <path
-              class="landscape__distant-valley"
-              d="M0 260 L0 152 Q280 134 580 150 Q890 166 1180 138 Q1330 128 1440 142 L1440 260 Z"
-            />
-            <path
-              class="landscape__water-glint"
-              d="M610 162 Q715 156 825 162 Q905 166 965 164 Q880 172 760 170 Q665 168 610 162 Z"
-            />
-            <path
-              class="landscape__water-glint"
-              d="M1060 152 Q1165 147 1280 153 Q1365 157 1422 154 Q1350 162 1235 160 Q1135 159 1060 152 Z"
-            />
+            <path class="landscape__distant-valley"
+              d="M0 260 L0 152 Q280 134 580 150 Q890 166 1180 138 Q1330 128 1440 142 L1440 260 Z" />
+            <path class="landscape__water-glint"
+              d="M610 162 Q715 156 825 162 Q905 166 965 164 Q880 172 760 170 Q665 168 610 162 Z" />
+            <path class="landscape__water-glint"
+              d="M1060 152 Q1165 147 1280 153 Q1365 157 1422 154 Q1350 162 1235 160 Q1135 159 1060 152 Z" />
           </svg>
         </div>
 
@@ -1374,11 +1015,8 @@
             </defs>
 
             <!-- Broad rounded meadow slope -->
-            <path
-              class="landscape__mid-hill"
-              fill="url(#meadow-slope-grad)"
-              d="M0 260 L0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170 L1440 260 Z"
-            />
+            <path class="landscape__mid-hill" fill="url(#meadow-slope-grad)"
+              d="M0 260 L0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170 L1440 260 Z" />
 
             <!-- Soft sunlit grass highlight patches -->
             <g filter="url(#meadow-patch-blur)" opacity="0.34">
@@ -1387,16 +1025,10 @@
               <ellipse cx="1220" cy="192" rx="190" ry="22" fill="var(--grass-3)" />
             </g>
 
-            <path
-              class="landscape__rim"
-              d="M0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170"
-            />
+            <path class="landscape__rim" d="M0 128 Q260 140 540 166 Q840 192 1140 172 Q1320 160 1440 170" />
 
             <!-- Near meadow floor -->
-            <path
-              class="landscape__near-hill"
-              d="M0 260 L0 194 Q360 202 740 212 Q1120 220 1440 206 L1440 260 Z"
-            />
+            <path class="landscape__near-hill" d="M0 260 L0 194 Q360 202 740 212 Q1120 220 1440 206 L1440 260 Z" />
           </svg>
         </div>
 
@@ -1411,42 +1043,19 @@
                 <feGaussianBlur stdDeviation="4.5" />
               </filter>
               <filter id="oak-leafy-edge" x="-12%" y="-12%" width="124%" height="124%">
-                <feTurbulence
-                  type="fractalNoise"
-                  baseFrequency="0.036"
-                  numOctaves="2"
-                  seed="14"
-                  result="noise"
-                />
-                <feDisplacementMap
-                  in="SourceGraphic"
-                  in2="noise"
-                  scale="6"
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                />
+                <feTurbulence type="fractalNoise" baseFrequency="0.036" numOctaves="2" seed="14" result="noise" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
               </filter>
             </defs>
 
             <!-- Soft contact shadow on the grass under the trunk -->
-            <ellipse
-              cx="196"
-              cy="340"
-              rx="86"
-              ry="12"
-              class="landscape__tree-contact"
-              filter="url(#oak-contact-blur)"
-            />
+            <ellipse cx="196" cy="340" rx="86" ry="12" class="landscape__tree-contact"
+              filter="url(#oak-contact-blur)" />
 
             <!-- Thick trunk splitting into 3 main branches (stays still) -->
-            <path
-              class="landscape__trunk"
-              d="M174 342 C180 296 182 254 176 220 C152 198 118 180 88 168 L97 156 C128 168 158 184 180 202 C186 172 188 144 184 120 L202 120 C202 146 202 172 206 196 C230 178 264 162 298 152 L303 164 C268 176 234 192 212 216 C210 254 214 298 228 342 Z"
-            />
-            <path
-              class="landscape__trunk"
-              d="M188 190 C168 168 154 146 146 128 L156 124 C166 144 178 164 196 182 Z"
-            />
+            <path class="landscape__trunk"
+              d="M174 342 C180 296 182 254 176 220 C152 198 118 180 88 168 L97 156 C128 168 158 184 180 202 C186 172 188 144 184 120 L202 120 C202 146 202 172 206 196 C230 178 264 162 298 152 L303 164 C268 176 234 192 212 216 C210 254 214 298 228 342 Z" />
+            <path class="landscape__trunk" d="M188 190 C168 168 154 146 146 128 L156 124 C166 144 178 164 196 182 Z" />
 
             <!-- Asymmetric canopy with organic leafy edge (25 overlapping clusters in 4 shades) -->
             <g filter="url(#oak-leafy-edge)">
@@ -1493,10 +1102,7 @@
                 <ellipse cx="152" cy="78" rx="38" ry="24" class="landscape__leaf-3" />
                 <ellipse cx="204" cy="56" rx="40" ry="22" class="landscape__leaf-3" />
                 <ellipse cx="294" cy="106" rx="32" ry="18" class="landscape__leaf-3" />
-                <path
-                  class="landscape__tree-rim"
-                  d="M110 86 Q156 44 214 38 Q276 46 336 106"
-                />
+                <path class="landscape__tree-rim" d="M110 86 Q156 44 214 38 Q276 46 336 106" />
               </g>
             </g>
           </svg>
@@ -1504,12 +1110,8 @@
 
         <!-- 5. Foreground Grass Clumps & Pale-Blue Flowers (populated by js/landscape.js) -->
         <div class="landscape__layer landscape__layer--grass" data-landscape-depth="11">
-          <svg
-            id="landscape-grass-svg"
-            class="landscape__svg"
-            viewBox="0 0 1440 150"
-            preserveAspectRatio="xMidYMax slice"
-          >
+          <svg id="landscape-grass-svg" class="landscape__svg" viewBox="0 0 1440 150"
+            preserveAspectRatio="xMidYMax slice">
             <defs>
               <!-- Wide, curved, tapering leaf blade symbols (never straight needles) -->
               <symbol id="leaf-curve-l" viewBox="0 0 40 90">
@@ -1546,34 +1148,14 @@
   <div class="audio-controls" id="audio-controls">
     <div class="music-control" id="music-control">
       <div class="music-volume-popover">
-        <input
-          type="range"
-          id="music-volume"
-          class="music-volume-slider"
-          min="0"
-          max="100"
-          value="25"
-          aria-label="Music volume"
-        />
+        <input type="range" id="music-volume" class="music-volume-slider" min="0" max="100" value="25"
+          aria-label="Music volume" />
       </div>
 
-      <button
-        type="button"
-        id="music-toggle"
-        class="music-toggle"
-        aria-pressed="false"
-        aria-label="Play background music"
-      >
-        <svg
-          class="music-toggle__svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+      <button type="button" id="music-toggle" class="music-toggle" aria-pressed="false"
+        aria-label="Play background music">
+        <svg class="music-toggle__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <!-- Music note -->
           <path d="M9 18V5l8-2v10"></path>
           <circle cx="6.5" cy="18" r="2.5"></circle>
@@ -1593,28 +1175,12 @@
   </div>
 
   <!-- Background Music Tracks (preload="auto", autoplay attempted in js/music.js) -->
-  <audio
-    id="music-night"
-    src="assets/audio/night-ambient.mp3.mp3"
-    loop
-    preload="auto"
-  ></audio>
-  <audio
-    id="music-evening"
-    src="assets/audio/evening-ambient.mp3.mp3"
-    loop
-    preload="auto"
-  ></audio>
+  <audio id="music-night" src="assets/audio/night-ambient.mp3.mp3" loop preload="auto"></audio>
+  <audio id="music-evening" src="assets/audio/evening-ambient.mp3.mp3" loop preload="auto"></audio>
 
   <!-- Design Work Gallery Modal -->
-  <div
-    id="work-gallery-modal"
-    class="work-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="work-modal-title"
-    hidden
-  >
+  <div id="work-gallery-modal" class="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title"
+    hidden>
     <div class="work-modal__dialog">
       <header class="work-modal__header">
         <div class="work-modal__titles">
@@ -1623,21 +1189,9 @@
             Posters, social media creatives and event visuals for SheBuilds
           </p>
         </div>
-        <button
-          type="button"
-          id="work-modal-close"
-          class="work-modal__close"
-          aria-label="Close gallery"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
+        <button type="button" id="work-modal-close" class="work-modal__close" aria-label="Close gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -1646,44 +1200,19 @@
 
       <div class="work-modal__body">
         <div class="work-modal__viewer" id="work-modal-viewer">
-          <button
-            type="button"
-            id="work-modal-prev"
-            class="work-modal__nav work-modal__nav--prev"
-            aria-label="Previous image"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+          <button type="button" id="work-modal-prev" class="work-modal__nav work-modal__nav--prev"
+            aria-label="Previous image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
 
           <div class="work-modal__stage" id="work-modal-stage">
-            <img
-              id="work-modal-img"
-              class="work-modal__img"
-              src=""
-              alt=""
-              width="800"
-              height="600"
-              decoding="async"
-            />
+            <img id="work-modal-img" class="work-modal__img" src="" alt="" width="800" height="600" decoding="async" />
             <div class="work-modal__fallback" aria-hidden="true">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round">
                 <rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect>
                 <circle cx="9" cy="9" r="2"></circle>
                 <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
@@ -1691,21 +1220,10 @@
             </div>
           </div>
 
-          <button
-            type="button"
-            id="work-modal-next"
-            class="work-modal__nav work-modal__nav--next"
-            aria-label="Next image"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
+          <button type="button" id="work-modal-next" class="work-modal__nav work-modal__nav--next"
+            aria-label="Next image">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
@@ -1715,12 +1233,7 @@
 
         <p id="work-modal-caption" class="work-modal__caption"></p>
 
-        <div
-          id="work-modal-thumbs"
-          class="work-modal__thumbs"
-          role="listbox"
-          aria-label="Design work thumbnails"
-        ></div>
+        <div id="work-modal-thumbs" class="work-modal__thumbs" role="listbox" aria-label="Design work thumbnails"></div>
       </div>
     </div>
   </div>
@@ -1732,16 +1245,10 @@
       <div class="star-cursor__scale">
         <div class="star-cursor__spin">
           <div class="star-cursor__twinkle">
-            <svg
-              class="star-cursor__svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-            >
-              <path d="M12 2.2 L14.8 8.4 L21.4 9.2 L16.5 13.7 L17.8 20.3 L12 17 L6.2 20.3 L7.5 13.7 L2.6 9.2 L9.2 8.4 Z" />
+            <svg class="star-cursor__svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor"
+              stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+              <path
+                d="M12 2.2 L14.8 8.4 L21.4 9.2 L16.5 13.7 L17.8 20.3 L12 17 L6.2 20.3 L7.5 13.7 L2.6 9.2 L9.2 8.4 Z" />
             </svg>
           </div>
         </div>
@@ -1749,4 +1256,5 @@
     </div>
   </div>
 </body>
+
 </html>

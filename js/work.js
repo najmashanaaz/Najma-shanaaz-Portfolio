@@ -594,6 +594,27 @@
     document.addEventListener("keydown", handleModalKeydown);
   }
 
+  function setupSocialLink() {
+    var link = document.getElementById("shebuilds-social-link");
+    if (!link) {
+      return;
+    }
+
+    var href = (link.getAttribute("href") || "").trim();
+    if (!href || href === "#") {
+      link.classList.add("is-placeholder");
+      if (!link.getAttribute("title")) {
+        link.setAttribute("title", "Link coming soon");
+      }
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+      });
+    } else {
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
+    }
+  }
+
   function init() {
     var section = document.getElementById("work");
     if (!section) {
@@ -606,6 +627,7 @@
     );
 
     setupGallery();
+    setupSocialLink();
 
     if (isReducedMotion()) {
       revealAll();
