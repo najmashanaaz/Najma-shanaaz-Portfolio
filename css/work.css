@@ -296,6 +296,486 @@
 }
 
 /* --------------------------------------------------------------------------
+   Design Lead "See my work" Trigger Button
+   -------------------------------------------------------------------------- */
+
+.work-card__actions {
+  margin-top: 1.05rem;
+}
+
+.work-card__gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.work-card__gallery-btn-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 180ms ease;
+}
+
+.work-card__gallery-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-card__gallery-btn:hover .work-card__gallery-btn-text,
+.work-card__gallery-btn:focus-visible .work-card__gallery-btn-text {
+  text-decoration-thickness: 2.5px;
+}
+
+.work-card__gallery-btn:hover .work-card__gallery-arrow,
+.work-card__gallery-btn:focus-visible .work-card__gallery-arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Design Work Gallery Modal
+   -------------------------------------------------------------------------- */
+
+.work-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2.5vw, 24px);
+  background: rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+[data-theme="light"] .work-modal {
+  background: rgba(42, 24, 56, 0.45);
+}
+
+.work-modal[hidden] {
+  display: none;
+}
+
+.work-modal.is-open {
+  opacity: 1;
+}
+
+.work-modal.is-closing {
+  opacity: 0;
+}
+
+.work-modal__dialog {
+  width: min(920px, 92vw);
+  max-height: 88vh;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 24px;
+  background: rgba(10, 22, 58, 0.78);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  opacity: 0;
+  transform: scale(0.92);
+  will-change: transform, opacity;
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+[data-theme="light"] .work-modal__dialog {
+  background: rgba(255, 248, 244, 0.88);
+  box-shadow: 0 24px 56px rgba(42, 24, 56, 0.24);
+}
+
+.work-modal.is-open .work-modal__dialog {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.work-modal.is-closing .work-modal__dialog {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+@media (max-width: 480px) {
+  .work-modal__dialog {
+    width: 94vw;
+  }
+}
+
+.work-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.work-modal__titles {
+  min-width: 0;
+}
+
+.work-modal__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.work-modal__subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .work-modal__subtitle {
+  color: rgba(42, 24, 56, 0.82);
+}
+
+.work-modal__close {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color var(--theme-transition);
+}
+
+.work-modal__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.work-modal__close:hover {
+  border-color: var(--accent);
+  transform: scale(1.06);
+}
+
+/* Modal Body & Viewer */
+.work-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.work-modal__viewer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  max-height: 56vh;
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.36);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+[data-theme="light"] .work-modal__viewer {
+  background: rgba(42, 24, 56, 0.06);
+}
+
+.work-modal__stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 56vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.work-modal__img {
+  display: block;
+  max-width: 100%;
+  max-height: 56vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    opacity 250ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.work-modal__img.is-fading {
+  opacity: 0;
+}
+
+.work-modal__img.is-zoomed {
+  transform: scale(1.6);
+}
+
+.work-modal__fallback {
+  display: none;
+  width: 100%;
+  min-height: clamp(220px, 38vh, 360px);
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(138, 180, 255, 0.22) 0%,
+    rgba(138, 180, 255, 0.06) 100%
+  );
+  color: var(--accent-text);
+}
+
+[data-theme="light"] .work-modal__fallback {
+  background: linear-gradient(
+    145deg,
+    rgba(226, 103, 47, 0.2) 0%,
+    rgba(255, 250, 246, 0.6) 100%
+  );
+}
+
+.work-modal__fallback svg {
+  width: 48px;
+  height: 48px;
+  opacity: 0.9;
+}
+
+.work-modal__stage.is-missing .work-modal__img {
+  display: none;
+}
+
+.work-modal__stage.is-missing .work-modal__fallback {
+  display: flex;
+}
+
+/* Prev / Next 40px Glass Circles */
+.work-modal__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 16, 46, 0.65);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    opacity 180ms ease;
+}
+
+[data-theme="light"] .work-modal__nav {
+  background: rgba(255, 250, 246, 0.78);
+}
+
+.work-modal__nav--prev {
+  left: 12px;
+}
+
+.work-modal__nav--next {
+  right: 12px;
+}
+
+.work-modal__nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+.work-modal__nav:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.work-modal__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .work-modal__nav--prev {
+    left: 8px;
+  }
+
+  .work-modal__nav--next {
+    right: 8px;
+  }
+}
+
+.work-modal__counter {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(6, 16, 46, 0.72);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+[data-theme="light"] .work-modal__counter {
+  background: rgba(255, 250, 246, 0.84);
+}
+
+.work-modal__caption {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="light"] .work-modal__caption {
+  color: rgba(42, 24, 56, 0.84);
+}
+
+/* Thumbnail Strip */
+.work-modal__thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.work-modal__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.work-modal__thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--glass-bg);
+  cursor: pointer;
+  scroll-snap-align: center;
+  opacity: 0.72;
+  transition:
+    opacity 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+@media (min-width: 768px) {
+  .work-modal__thumb {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.work-modal__thumb:hover {
+  opacity: 0.95;
+}
+
+.work-modal__thumb.is-active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.work-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.work-modal__thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(138, 180, 255, 0.22) 0%,
+    rgba(138, 180, 255, 0.06) 100%
+  );
+  color: var(--accent-text);
+}
+
+[data-theme="light"] .work-modal__thumb-fallback {
+  background: linear-gradient(
+    145deg,
+    rgba(226, 103, 47, 0.2) 0%,
+    rgba(255, 250, 246, 0.6) 100%
+  );
+}
+
+.work-modal__thumb-fallback svg {
+  width: 22px;
+  height: 22px;
+}
+
+.work-modal__thumb.is-missing img {
+  display: none;
+}
+
+.work-modal__thumb.is-missing .work-modal__thumb-fallback {
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
    Reduced Motion Fallback
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -317,6 +797,29 @@
   }
 
   .work-timeline__item.is-visible .work-card:hover {
+    transform: none;
+  }
+
+  .work-card__gallery-arrow {
+    transition: none;
+  }
+
+  .work-card__gallery-btn:hover .work-card__gallery-arrow,
+  .work-card__gallery-btn:focus-visible .work-card__gallery-arrow {
+    transform: none;
+  }
+
+  .work-modal,
+  .work-modal__dialog,
+  .work-modal__img,
+  .work-modal__nav,
+  .work-modal__close,
+  .work-modal__thumb {
+    transition: none !important;
+  }
+
+  .work-modal__dialog,
+  .work-modal.is-closing .work-modal__dialog {
     transform: none;
   }
 }

@@ -39,14 +39,16 @@
   - `landscape.js` — `PortfolioLandscape` (scroll reveal, seeded grass/flowers, particles, wind gusts).
   - `navbar.js` — `PortfolioNavbar` (`.scrolled`, `IntersectionObserver` active link, indicator).
   - `hero.js` — `PortfolioHero` (typewriter roles, avatar fallback).
-  - `work.js`, `education.js`, `projects.js`, `contact.js` — Scroll reveals, timeline progress, placeholder links, email copy.
+  - `work.js` — `PortfolioWork` (scroll reveals, timeline progress, Design Lead "See my work" gallery modal `#work-gallery-modal`).
+  - `education.js`, `projects.js`, `contact.js` — Scroll reveals, placeholder links, email copy.
   - `skills.js` — `PortfolioSkills` (spring-repulsion physics, collisions, sparkles, keyboard focus lock).
   - `highlights.js` — `PortfolioHighlights` (rAF marquee, pop-out, drag, pause toggle).
   - `cursor.js` — `PortfolioCursor` (star cursor, trail, leaf-dust click burst).
   - `music.js` — `PortfolioMusic` (plain `<audio preload="auto">`, autostarts on load with first-gesture synchronous `play()` fallback, `localStorage("music") = "off"` when paused, theme crossfade, volume).
-- `assets/` — `favicon.svg`, `resume.pdf`, `profile/profile.jpg.jpeg`, `audio/`, `highlights/`, `skills/` (16 SVGs).
+- `assets/` — `favicon.svg`, `resume.pdf`, `profile/profile.jpg.jpeg`, `audio/`, `design/` (9 `.jpg.png` files), `highlights/`, `skills/` (16 SVGs).
 
 ## Conventions
 - **JS Modules**: Plain IIFEs (`(function () { "use strict"; ... window.PortfolioX = { init: init }; })();`) registered in `js/main.js`.
+- **Adding Design Work**: Edit `DESIGN_WORK` under `// EDIT YOUR DESIGN WORK HERE` in `js/work.js` (`src`, `alt`, `caption`).
 - **Adding a Highlight**: Edit the `HIGHLIGHTS_DATA` array under `// EDIT YOUR HIGHLIGHTS HERE` in `js/highlights.js` (`title`, `info`, `image`, `type`: `"event"|"award"|"paper"`, optional `ariaLabel`, `details`), and place `highlight-N.jpg` in `assets/highlights/`.
 - **Adding a Project**: Duplicate a `<li class="projects-grid__item">` block in `index.html` under `#projects` (`.project-card__label`, optional `.project-card__status`, `.project-card__title`, `.project-card__subtitle`, `.project-card__desc`, `.project-card__links`). Placeholder `href="#"` links are automatically styled/prevented by `js/projects.js`.
