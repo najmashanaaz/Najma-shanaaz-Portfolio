@@ -43,8 +43,8 @@
   - `skills.js` — `PortfolioSkills` (spring-repulsion physics, collisions, sparkles, keyboard focus lock).
   - `highlights.js` — `PortfolioHighlights` (rAF marquee, pop-out, drag, pause toggle).
   - `cursor.js` — `PortfolioCursor` (star cursor, trail, leaf-dust click burst).
-  - `music.js` — `PortfolioMusic` (plain `<audio>` + synchronous `play()` for Brave, theme crossfade, volume).
-- `assets/` — `favicon.svg`, `Najma_Shanaaz_Resume.pdf.pdf`, `profile/profile.jpg.jpeg`, `audio/`, `highlights/`, `skills/` (16 SVGs).
+  - `music.js` — `PortfolioMusic` (plain `<audio preload="auto">`, autostarts on load with first-gesture synchronous `play()` fallback, `localStorage("music") = "off"` when paused, theme crossfade, volume).
+- `assets/` — `favicon.svg`, `resume.pdf`, `profile/profile.jpg.jpeg`, `audio/`, `highlights/`, `skills/` (16 SVGs).
 
 ## Conventions
 - **JS Modules**: Plain IIFEs (`(function () { "use strict"; ... window.PortfolioX = { init: init }; })();`) registered in `js/main.js`.

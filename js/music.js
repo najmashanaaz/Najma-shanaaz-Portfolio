@@ -1,35 +1,32 @@
 /* ==========================================================================
-   Optional Ambient Background Music Controller
+   Background Music Controller (Autoplay + First-Gesture Fallback)
    Cross-browser compatible (Brave, Chrome, Firefox, Safari).
 
-   Brave-specific issues handled:
-   1. Plain <audio> + audio.volume only: avoids AudioContext /
-      createMediaElementSource routing, which Brave's fingerprinting
-      protection can interfere with or silence.
-   2. Synchronous play() inside the user click handler: called as the first
-      action before any async work, fade setup, or state updates so Brave's
-      strict autoplay/gesture check permits playback.
-   3. Non-zero initial volume (0.01) + muted = false before play(), ramping
-      to target only after play() resolves so Brave does not treat the stream
-      as muted/inaudible.
-   4. Explicit NotAllowedError tooltip prompting the visitor to check Brave's
-      per-site Sound / Autoplay permission if blocked.
+   Brave-safe design:
+   1. Plain <audio preload="auto"> + audio.volume only (no AudioContext /
+      createMediaElementSource routing).
+   2. On DOMContentLoaded, attempts audio.play() on the active theme's track
+      at volume 0 and fades in to targetVolume (default 0.25) over 2s.
+   3. If blocked (NotAllowedError), pulses the music button and registers
+      one-time capture listeners on pointerdown, touchend, keydown, click.
+      Inside that handler, audio.play() is called SYNCHRONOUSLY as the first
+      action without preventDefault() or stopPropagation().
+   4. Respects visitor pause choice via localStorage("music") = "off".
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  var KEY_ENABLED = "portfolio-music-enabled";
+  var KEY_PREF = "music";
   var KEY_VOLUME = "portfolio-music-volume";
-  var KEY_NUDGED = "portfolio-music-nudged";
 
   var DEFAULT_VOLUME = 0.25;
-  var INITIAL_AUDIBLE_VOL = 0.01;
   var FADE_IN_MS = 2000;
   var FADE_OUT_MS = 1000;
   var CROSSFADE_MS = 1500;
-  var NUDGE_DELAY_MS = 4000;
   var LONG_PRESS_MS = 450;
+
+  var GESTURE_EVENTS = ["pointerdown", "touchend", "keydown", "click"];
 
   var controlWrap = null;
   var toggleBtn = null;
@@ -40,19 +37,18 @@
 
   var targetVolume = DEFAULT_VOLUME;
   var wantPlaying = false;
-  var userStartedWithClick = false;
+  var canCrossfadeOnTheme = false;
   var pausedByVisibility = false;
-  var pendingResume = false;
-  var hasPressedOnce = false;
+  var isWaitingForGesture = false;
   var errorMessage = "";
 
   var nightFailed = false;
   var eveningFailed = false;
 
   var rampRafs = new Map();
-  var nudgeTimer = 0;
   var longPressTimer = 0;
   var ignoreNextClick = false;
+  var gestureListenersActive = false;
 
   function safeGet(key) {
     try {
@@ -111,8 +107,13 @@
     if (!toggleBtn) {
       return;
     }
+
     var playing = isAudioActuallyPlaying();
     toggleBtn.classList.toggle("is-playing", playing);
+    toggleBtn.classList.toggle(
+      "is-waiting-gesture",
+      !playing && isWaitingForGesture && !isReducedMotion()
+    );
     toggleBtn.setAttribute("aria-pressed", playing ? "true" : "false");
     toggleBtn.setAttribute(
       "aria-label",
@@ -120,21 +121,22 @@
     );
 
     if (tooltipEl) {
-      tooltipEl.textContent = errorMessage
-        ? errorMessage
-        : playing
-          ? "Music: on"
-          : "Music: off";
+      if (playing) {
+        tooltipEl.textContent = "Music: on";
+      } else if (isWaitingForGesture) {
+        tooltipEl.textContent = "Music will start when you click anywhere";
+      } else if (errorMessage) {
+        tooltipEl.textContent = errorMessage;
+      } else {
+        tooltipEl.textContent = "Music: off";
+      }
     }
   }
 
   function formatPlayError(err, audioEl) {
     var name = err && err.name ? err.name : "Error";
-    var msg = err && err.message ? err.message : String(err);
-    console.error("Background music playback error:", name, msg, err);
-
     if (name === "NotAllowedError") {
-      return "Your browser blocked the music. Check this site's Sound/Autoplay setting.";
+      return "Tap the music button to play";
     }
     if (name === "NotSupportedError" || (audioEl && audioEl.error)) {
       return "Music file not found or unsupported";
@@ -208,33 +210,138 @@
   }
 
   /* ------------------------------------------------------------------------
-     Playback Controls
-     play() is called SYNCHRONOUSLY as the first action inside user gesture.
+     First-Gesture Fallback Listeners
      ------------------------------------------------------------------------ */
 
-  function playTrackSynchronously(audio, fadeMs) {
+  function removeGestureListeners() {
+    if (!gestureListenersActive) {
+      return;
+    }
+    gestureListenersActive = false;
+    for (var i = 0; i < GESTURE_EVENTS.length; i += 1) {
+      document.removeEventListener(GESTURE_EVENTS[i], onFirstUserGesture, true);
+    }
+  }
+
+  function registerGestureListeners() {
+    if (gestureListenersActive) {
+      return;
+    }
+    gestureListenersActive = true;
+    for (var i = 0; i < GESTURE_EVENTS.length; i += 1) {
+      document.addEventListener(GESTURE_EVENTS[i], onFirstUserGesture, {
+        once: true,
+        capture: true
+      });
+    }
+  }
+
+  function onFirstUserGesture(event) {
+    // Let the music button's own click handler toggle playback cleanly
+    if (
+      event &&
+      event.target &&
+      typeof event.target.closest === "function" &&
+      event.target.closest("#music-toggle")
+    ) {
+      if (event.type === "click") {
+        removeGestureListeners();
+      }
+      return;
+    }
+
+    removeGestureListeners();
+
+    if (safeGet(KEY_PREF) === "off") {
+      isWaitingForGesture = false;
+      syncUI();
+      return;
+    }
+
+    // Call play() SYNCHRONOUSLY as the very first action in the gesture handler
+    playTrackSynchronously(getActiveAudio(), FADE_IN_MS, false);
+  }
+
+  /* ------------------------------------------------------------------------
+     Playback Controls
+     ------------------------------------------------------------------------ */
+
+  function playTrackSynchronously(audio, fadeMs, isExplicitButtonClick) {
+    if (!audio) {
+      isWaitingForGesture = false;
+      wantPlaying = false;
+      errorMessage = "Music file not found or unsupported";
+      syncUI();
+      return;
+    }
+
+    cancelRamp(audio);
+    audio.muted = false;
+    audio.volume = 0;
+
+    var playPromise;
+    try {
+      playPromise = audio.play();
+    } catch (err) {
+      console.warn("Background music play() error:", err && err.name ? err.name : err);
+      isWaitingForGesture = false;
+      wantPlaying = false;
+      errorMessage = formatPlayError(err, audio);
+      syncUI();
+      return;
+    }
+
+    var onStarted = function () {
+      isWaitingForGesture = false;
+      errorMessage = "";
+      wantPlaying = true;
+      canCrossfadeOnTheme = true;
+      if (isExplicitButtonClick) {
+        safeSet(KEY_PREF, "on");
+      }
+      rampVolume(audio, targetVolume, fadeMs || FADE_IN_MS);
+      syncUI();
+    };
+
+    var onRejected = function (err) {
+      console.warn(
+        "Background music play() rejected:",
+        err && err.name ? err.name : err
+      );
+      isWaitingForGesture = false;
+      wantPlaying = false;
+      errorMessage = formatPlayError(err, audio);
+      syncUI();
+    };
+
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise.then(onStarted).catch(onRejected);
+    } else {
+      onStarted();
+    }
+  }
+
+  function attemptAutoplay() {
+    var audio = getActiveAudio();
     if (!audio) {
       errorMessage = "Music file not found or unsupported";
       syncUI();
       return;
     }
 
+    cancelRamp(audio);
     audio.muted = false;
-    audio.volume = INITIAL_AUDIBLE_VOL;
-
-    if (!hasPressedOnce) {
-      hasPressedOnce = true;
-      if (audio.readyState === 0) {
-        audio.load();
-      }
-    }
+    audio.volume = 0;
 
     var playPromise;
     try {
       playPromise = audio.play();
     } catch (err) {
+      var errName = err && err.name ? err.name : "Error";
+      console.warn("Background music autoplay blocked:", errName);
+      isWaitingForGesture = true;
       wantPlaying = false;
-      errorMessage = formatPlayError(err, audio);
+      registerGestureListeners();
       syncUI();
       return;
     }
@@ -242,34 +349,43 @@
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(function () {
+          isWaitingForGesture = false;
           errorMessage = "";
           wantPlaying = true;
-          userStartedWithClick = true;
-          safeSet(KEY_ENABLED, "true");
-          stopNudgeForever();
-          rampVolume(audio, targetVolume, fadeMs || FADE_IN_MS);
+          canCrossfadeOnTheme = true;
+          rampVolume(audio, targetVolume, FADE_IN_MS);
           syncUI();
         })
         .catch(function (err) {
+          var errName = err && err.name ? err.name : "Error";
+          console.warn("Background music autoplay blocked:", errName);
           wantPlaying = false;
-          errorMessage = formatPlayError(err, audio);
+          if (errName === "NotAllowedError") {
+            isWaitingForGesture = true;
+            registerGestureListeners();
+          } else {
+            isWaitingForGesture = false;
+            errorMessage = formatPlayError(err, audio);
+          }
           syncUI();
         });
     } else {
+      isWaitingForGesture = false;
       errorMessage = "";
       wantPlaying = true;
-      userStartedWithClick = true;
-      safeSet(KEY_ENABLED, "true");
-      stopNudgeForever();
-      rampVolume(audio, targetVolume, fadeMs || FADE_IN_MS);
+      canCrossfadeOnTheme = true;
+      rampVolume(audio, targetVolume, FADE_IN_MS);
       syncUI();
     }
   }
 
   function stopMusic(fadeMs, persistOff) {
     wantPlaying = false;
+    isWaitingForGesture = false;
+    removeGestureListeners();
+
     if (persistOff) {
-      safeSet(KEY_ENABLED, "false");
+      safeSet(KEY_PREF, "off");
     }
 
     [nightAudio, eveningAudio].forEach(function (audio) {
@@ -294,7 +410,8 @@
       return;
     }
 
-    pendingResume = false;
+    removeGestureListeners();
+    isWaitingForGesture = false;
 
     if (isAudioActuallyPlaying() || wantPlaying) {
       stopMusic(FADE_OUT_MS, true);
@@ -302,35 +419,34 @@
     }
 
     // Call play() synchronously as the very first action in the click handler
-    playTrackSynchronously(getActiveAudio(), FADE_IN_MS);
+    playTrackSynchronously(getActiveAudio(), FADE_IN_MS, true);
   }
 
   /* ------------------------------------------------------------------------
-     Theme Crossfade (only resumes/crossfades if visitor already started music)
+     Theme Crossfade
      ------------------------------------------------------------------------ */
 
   function handleThemeChange() {
-    if (!userStartedWithClick || (!wantPlaying && !isAudioActuallyPlaying())) {
+    if (!canCrossfadeOnTheme || (!wantPlaying && !isAudioActuallyPlaying())) {
       return;
     }
 
     var incoming = getActiveAudio();
     var outgoing = getInactiveAudio(incoming);
 
-    // If only one track exists/works, keep playing it with no crossfade
     if (!incoming || !outgoing || incoming === outgoing) {
       return;
     }
 
     cancelRamp(incoming);
     incoming.muted = false;
-    incoming.volume = INITIAL_AUDIBLE_VOL;
+    incoming.volume = 0;
 
     var playPromise;
     try {
       playPromise = incoming.play();
     } catch (err) {
-      console.error("Theme crossfade play() threw:", err.name, err.message, err);
+      console.warn("Theme crossfade play() threw:", err && err.name ? err.name : err);
       return;
     }
 
@@ -346,7 +462,10 @@
           }
         })
         .catch(function (err) {
-          console.error("Theme crossfade play() rejected:", err.name, err.message, err);
+          console.warn(
+            "Theme crossfade play() rejected:",
+            err && err.name ? err.name : err
+          );
         });
     } else {
       rampVolume(incoming, targetVolume, CROSSFADE_MS);
@@ -357,72 +476,6 @@
         });
       }
     }
-  }
-
-  /* ------------------------------------------------------------------------
-     First-Visit 4s Nudge & Saved-State Resume
-     ------------------------------------------------------------------------ */
-
-  function stopNudgeForever() {
-    if (nudgeTimer) {
-      window.clearTimeout(nudgeTimer);
-      nudgeTimer = 0;
-    }
-    if (toggleBtn) {
-      toggleBtn.classList.remove("is-nudging");
-    }
-    safeSet(KEY_NUDGED, "true");
-  }
-
-  function scheduleFirstVisitNudge() {
-    if (safeGet(KEY_NUDGED) === "true" || isReducedMotion() || !toggleBtn) {
-      return;
-    }
-
-    nudgeTimer = window.setTimeout(function () {
-      if (!isAudioActuallyPlaying() && toggleBtn && safeGet(KEY_NUDGED) !== "true") {
-        toggleBtn.classList.add("is-nudging");
-        toggleBtn.addEventListener(
-          "animationend",
-          function () {
-            toggleBtn.classList.remove("is-nudging");
-          },
-          { once: true }
-        );
-      }
-    }, NUDGE_DELAY_MS);
-  }
-
-  function setupPendingResume() {
-    if (safeGet(KEY_ENABLED) !== "true") {
-      return;
-    }
-
-    pendingResume = true;
-    var resumeOnGesture = function (event) {
-      if (!pendingResume) {
-        return;
-      }
-      pendingResume = false;
-      if (
-        toggleBtn &&
-        event.target &&
-        typeof event.target.closest === "function" &&
-        event.target.closest("#music-toggle")
-      ) {
-        return;
-      }
-      playTrackSynchronously(getActiveAudio(), FADE_IN_MS);
-    };
-
-    document.addEventListener("pointerdown", resumeOnGesture, {
-      capture: true,
-      once: true
-    });
-    document.addEventListener("keydown", resumeOnGesture, {
-      capture: true,
-      once: true
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -489,12 +542,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     Error Handling & Media Event Sync
+     Error Handling & Initialization
      ------------------------------------------------------------------------ */
 
   function handleTrackError(which, audioEl) {
     var code = audioEl && audioEl.error ? audioEl.error.code : 0;
-    console.error("Audio error on", which, "track. MediaError code:", code);
+    console.warn("Audio error on", which, "track. MediaError code:", code);
 
     if (which === "night") {
       nightFailed = true;
@@ -504,10 +557,12 @@
 
     if (nightFailed && eveningFailed) {
       wantPlaying = false;
+      isWaitingForGesture = false;
+      removeGestureListeners();
       errorMessage = "Music file not found or unsupported";
       syncUI();
-    } else if (userStartedWithClick && wantPlaying) {
-      playTrackSynchronously(getActiveAudio(), 600);
+    } else if (canCrossfadeOnTheme && wantPlaying) {
+      playTrackSynchronously(getActiveAudio(), 600, false);
     }
   }
 
@@ -565,14 +620,16 @@
           pausedByVisibility = true;
           stopMusic(300, false);
         }
-      } else if (pausedByVisibility && userStartedWithClick) {
+      } else if (pausedByVisibility && safeGet(KEY_PREF) !== "off") {
         pausedByVisibility = false;
-        playTrackSynchronously(getActiveAudio(), 1400);
+        playTrackSynchronously(getActiveAudio(), 1400, false);
       }
     });
 
-    setupPendingResume();
-    scheduleFirstVisitNudge();
+    // Autostart by default unless the visitor previously paused
+    if (safeGet(KEY_PREF) !== "off") {
+      attemptAutoplay();
+    }
   }
 
   window.PortfolioMusic = {

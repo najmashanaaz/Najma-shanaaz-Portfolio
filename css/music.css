@@ -85,6 +85,10 @@
   animation: musicNudgePulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
+.music-toggle.is-waiting-gesture::after {
+  animation: musicNudgePulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @keyframes musicNudgePulse {
   0% {
     opacity: 0.85;
@@ -174,7 +178,8 @@
 }
 
 .music-toggle:hover ~ .music-tooltip,
-.music-toggle:focus-visible ~ .music-tooltip {
+.music-toggle:focus-visible ~ .music-tooltip,
+.music-toggle.is-waiting-gesture ~ .music-tooltip {
   opacity: 1;
   transform: translate3d(0, -50%, 0);
 }
@@ -255,6 +260,7 @@
 @media (prefers-reduced-motion: reduce) {
   .music-toggle,
   .music-toggle.is-nudging::after,
+  .music-toggle.is-waiting-gesture::after,
   .music-toggle.is-playing .music-toggle__bar {
     animation: none !important;
   }
