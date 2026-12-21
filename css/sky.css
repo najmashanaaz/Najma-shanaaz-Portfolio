@@ -189,8 +189,14 @@
   position: absolute;
   left: 0;
   will-change: transform;
+  transform: translateZ(0);
+  contain: paint;
   animation: nightCloudDrift var(--drift-dur, 340s) linear infinite;
   animation-delay: var(--drift-delay, 0s);
+}
+
+.night-cloud__inner {
+  filter: blur(2.5px);
 }
 
 .night-cloud svg {
@@ -369,67 +375,106 @@
   }
 }
 
-/* Evening Clouds (4-6 layered blurred shapes, 40-110s drift) */
+/* Evening Clouds (5 layered pre-softened CSS shapes across the full sky) */
 .evening-cloud {
   position: absolute;
   left: 0;
-  animation: skyDriftLTR var(--drift-dur, 75s) linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
+  animation: skyDriftLTR var(--drift-dur, 180s) linear infinite;
   animation-delay: var(--drift-delay, 0s);
 }
 
-.evening-cloud svg {
-  display: block;
+.evening-cloud__body {
   width: 100%;
-  height: auto;
+  height: 100%;
+  background-image:
+    radial-gradient(
+      ellipse 42% 38% at 38% 36%,
+      rgba(255, 198, 156, 0.72) 0%,
+      rgba(255, 190, 148, 0.38) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 36% 34% at 62% 38%,
+      rgba(255, 212, 176, 0.65) 0%,
+      rgba(255, 196, 156, 0.32) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 48% 38% at 35% 64%,
+      rgba(255, 124, 54, 0.74) 0%,
+      rgba(255, 134, 68, 0.38) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 48% 36% at 65% 62%,
+      rgba(246, 108, 42, 0.68) 0%,
+      rgba(248, 120, 56, 0.32) 48%,
+      transparent 76%
+    );
+}
+
+.evening-cloud__body--soft {
+  filter: blur(15px);
+}
+
+.evening-cloud__body--deep {
+  filter: blur(22px);
 }
 
 .evening-cloud--1 {
-  top: 13%;
-  width: clamp(220px, 34vw, 440px);
-  opacity: 0.82;
-  --drift-dur: 92s;
-  --drift-delay: -20s;
+  top: 8%;
+  width: clamp(260px, 38vw, 480px);
+  height: clamp(100px, 15vw, 185px);
+  opacity: 0.85;
+  --drift-dur: 240s;
+  --drift-delay: -55s;
 }
 
 .evening-cloud--2 {
   top: 26%;
-  width: clamp(260px, 40vw, 520px);
-  opacity: 0.9;
-  --drift-dur: 68s;
-  --drift-delay: -44s;
+  width: clamp(300px, 44vw, 560px);
+  height: clamp(115px, 17vw, 210px);
+  opacity: 0.92;
+  --drift-dur: 155s;
+  --drift-delay: -82s;
 }
 
 .evening-cloud--3 {
-  top: 39%;
-  width: clamp(210px, 30vw, 390px);
-  opacity: 0.86;
-  --drift-dur: 52s;
-  --drift-delay: -12s;
+  top: 44%;
+  width: clamp(250px, 34vw, 440px);
+  height: clamp(95px, 14vw, 175px);
+  opacity: 0.88;
+  --drift-dur: 185s;
+  --drift-delay: -60s;
 }
 
 .evening-cloud--4 {
-  top: 48%;
-  width: clamp(280px, 44vw, 560px);
-  opacity: 0.88;
-  --drift-dur: 106s;
-  --drift-delay: -72s;
+  top: 64%;
+  width: clamp(320px, 46vw, 600px);
+  height: clamp(120px, 18vw, 220px);
+  opacity: 0.9;
+  --drift-dur: 140s;
+  --drift-delay: -92s;
 }
 
 .evening-cloud--5 {
-  top: 21%;
-  width: clamp(190px, 28vw, 360px);
-  opacity: 0.78;
-  --drift-dur: 46s;
-  --drift-delay: -30s;
+  top: 76%;
+  width: clamp(240px, 32vw, 420px);
+  height: clamp(90px, 13vw, 165px);
+  opacity: 0.82;
+  --drift-dur: 275s;
+  --drift-delay: -115s;
 }
 
 /* Shared Horizontal Cloud Drift Keyframes */
 @keyframes skyDriftLTR {
   0% {
-    transform: translate3d(-45vw, 0, 0);
+    transform: translate3d(-30vw, 0, 0);
   }
   100% {
-    transform: translate3d(125vw, 0, 0);
+    transform: translate3d(130vw, 0, 0);
   }
 }
 
@@ -447,6 +492,7 @@
   .night-cloud,
   .evening-cloud {
     animation: none !important;
+    will-change: auto;
   }
 
   /* Position static clouds evenly across the sky when drift is disabled */
@@ -479,6 +525,6 @@
     transform: translate3d(58vw, 0, 0);
   }
   .evening-cloud--5 {
-    transform: translate3d(72vw, 0, 0);
+    transform: translate3d(42vw, 0, 0);
   }
 }

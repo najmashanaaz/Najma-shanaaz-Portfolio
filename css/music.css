@@ -1,43 +1,33 @@
 /* ==========================================================================
-   Optional Ambient Background Music Controls
-   - Shared fixed bottom-right container holding #music-toggle + #sound-toggle
-   - 40px glass circle button, 3-bar animated equalizer, tooltip, and
-     vertical glass volume slider (hover/focus on desktop, long-press on touch)
+   Navbar Background Music Control
+   - Lives inside .navbar__actions to the left of #theme-toggle
+   - 40px glass circle matching .theme-toggle height & glass treatment
+   - Tooltip and vertical volume slider open BELOW the button within viewport
    ========================================================================== */
-
-.audio-controls {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 65;
-  display: flex;
-  align-items: center;
-}
 
 .music-control {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 /* 40px Glass Music Button */
 .music-toggle {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   display: inline-grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 9999px;
   border: 1px solid var(--glass-border);
   background-color: var(--glass-bg);
   color: var(--text);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.18);
   cursor: pointer;
-  animation: musicFadeIn 600ms ease 350ms both;
   transition:
     background-color var(--theme-transition),
     border-color var(--theme-transition),
@@ -45,19 +35,8 @@
     transform 200ms ease;
 }
 
-@keyframes musicFadeIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 .music-toggle:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   border-color: var(--accent);
 }
 
@@ -70,7 +49,7 @@
   color: var(--accent-text, var(--accent));
 }
 
-/* First-visit 4s subtle pulse ring */
+/* Waiting-for-gesture soft pulse ring */
 .music-toggle::after {
   content: "";
   position: absolute;
@@ -79,10 +58,6 @@
   border: 1.5px solid var(--accent);
   opacity: 0;
   pointer-events: none;
-}
-
-.music-toggle.is-nudging::after {
-  animation: musicNudgePulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .music-toggle.is-waiting-gesture::after {
@@ -101,12 +76,12 @@
 }
 
 .music-toggle__svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 
-/* Equalizer bars (visible while playing) vs slash (visible while paused) */
+/* Equalizer bars (visible while playing) vs slash (visible when paused) */
 .music-toggle__bars {
   opacity: 0;
   transition: opacity 200ms ease;
@@ -151,45 +126,62 @@
   }
 }
 
-/* Hover / Focus Tooltip (appears to the left of the music button) */
+/* Tooltip (opens BELOW the button, stays inside viewport) */
 .music-tooltip {
   position: absolute;
-  top: 50%;
-  right: calc(100% + 10px);
-  transform: translate3d(4px, -50%, 0);
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 70;
+  transform: translate3d(0, -4px, 0);
   width: max-content;
-  max-width: min(260px, calc(100vw - 90px));
+  max-width: min(240px, calc(100vw - 120px));
   padding: 0.35rem 0.7rem;
   border-radius: 14px;
   background-color: var(--glass-bg-scrolled, var(--glass-bg));
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.24);
   color: var(--text);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.35;
-  text-align: right;
+  text-align: center;
   pointer-events: none;
   opacity: 0;
   transition:
     opacity 180ms ease,
-    transform 180ms ease;
+    transform 180ms ease,
+    right 180ms ease;
 }
 
 .music-toggle:hover ~ .music-tooltip,
 .music-toggle:focus-visible ~ .music-tooltip,
 .music-toggle.is-waiting-gesture ~ .music-tooltip {
   opacity: 1;
-  transform: translate3d(0, -50%, 0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Vertical Glass Volume Slider Popover */
+/* Keep tooltip clear of the volume popover when both are open below */
+@media (hover: hover) and (pointer: fine) {
+  .music-control:hover .music-tooltip,
+  .music-control:focus-within .music-tooltip {
+    right: calc(50% + 26px);
+  }
+}
+
+.music-control.is-volume-open .music-tooltip,
+.music-control:focus-within .music-tooltip {
+  right: calc(50% + 26px);
+}
+
+/* Vertical Glass Volume Slider Popover (opens BELOW the button) */
 .music-volume-popover {
   position: absolute;
-  bottom: calc(100% + 8px);
+  top: calc(100% + 10px);
   left: 50%;
-  transform: translate3d(-50%, 6px, 0);
+  z-index: 70;
+  transform: translate3d(-50%, -6px, 0);
   padding: 0.6rem 0.45rem;
   border-radius: 9999px;
   background-color: var(--glass-bg-scrolled, var(--glass-bg));
@@ -259,7 +251,6 @@
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
   .music-toggle,
-  .music-toggle.is-nudging::after,
   .music-toggle.is-waiting-gesture::after,
   .music-toggle.is-playing .music-toggle__bar {
     animation: none !important;

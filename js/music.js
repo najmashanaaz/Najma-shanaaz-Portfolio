@@ -538,6 +538,21 @@
           controlWrap.classList.remove("is-volume-open");
         }
       });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") {
+          return;
+        }
+        var hadOpen = controlWrap.classList.contains("is-volume-open");
+        var hadFocus =
+          document.activeElement && controlWrap.contains(document.activeElement);
+        if (hadOpen) {
+          controlWrap.classList.remove("is-volume-open");
+        }
+        if (hadFocus && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      });
     }
   }
 

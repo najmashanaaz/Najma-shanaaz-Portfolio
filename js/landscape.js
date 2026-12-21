@@ -20,6 +20,7 @@
   var footerEl = null;
   var landscapeEl = null;
   var revealEl = null;
+  var quoteEl = null;
   var particlesEl = null;
   var parallaxNodes = [];
 
@@ -92,6 +93,9 @@
 
     var rect = footerEl.getBoundingClientRect();
     var vh = window.innerHeight || 900;
+    if (rect.top < vh && rect.bottom > 0 && quoteEl && !quoteEl.classList.contains("is-visible")) {
+      quoteEl.classList.add("is-visible");
+    }
     var span = Math.max(120, Math.min(rect.height * 0.72, vh * 0.52));
     var raw = (vh - rect.top) / span;
     var clamped = Math.max(0, Math.min(1, raw));
@@ -115,13 +119,21 @@
     if (isReducedMotion() || !("IntersectionObserver" in window)) {
       revealEl.style.setProperty("--reveal-y", "0px");
       revealEl.style.setProperty("--reveal-opacity", "1");
+      if (quoteEl) {
+        quoteEl.classList.add("is-visible");
+      }
       return;
     }
 
+    var quoteShown = false;
     var observer = new IntersectionObserver(
       function (entries) {
         for (var i = 0; i < entries.length; i += 1) {
           isFooterInView = entries[i].isIntersecting;
+          if (entries[i].isIntersecting && !quoteShown && quoteEl) {
+            quoteShown = true;
+            quoteEl.classList.add("is-visible");
+          }
         }
         requestRevealUpdate();
       },
@@ -429,6 +441,7 @@
     footerEl = document.getElementById("landscape-footer");
     landscapeEl = document.getElementById("landscape");
     revealEl = document.getElementById("landscape-reveal");
+    quoteEl = document.getElementById("landscape-quote");
     particlesEl = document.getElementById("landscape-particles");
 
     if (!footerEl || !landscapeEl) {

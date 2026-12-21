@@ -12,7 +12,6 @@
   var SCROLL_THRESHOLD = 20;
 
   var navbar = null;
-  var linksWrap = null;
   var track = null;
   var linksList = null;
   var indicator = null;
@@ -22,14 +21,6 @@
   var activeLink = null;
   var hoveredLink = null;
   var visibleRatios = Object.create(null);
-
-  function isReducedMotion() {
-    return Boolean(
-      window.Portfolio &&
-        typeof window.Portfolio.prefersReducedMotion === "function" &&
-        window.Portfolio.prefersReducedMotion()
-    );
-  }
 
   /* ------------------------------------------------------------------------
      Scrolled Glass State
@@ -56,9 +47,11 @@
     var inset = Math.min(10, Math.floor(linkRect.width * 0.2));
     var width = Math.max(12, linkRect.width - inset * 2);
     var offsetX = linkRect.left - trackRect.left + inset;
+    var offsetY = linkRect.bottom - trackRect.top - 4;
 
     indicator.style.width = width.toFixed(1) + "px";
-    indicator.style.transform = "translate3d(" + offsetX.toFixed(1) + "px, 0, 0)";
+    indicator.style.transform =
+      "translate3d(" + offsetX.toFixed(1) + "px, " + offsetY.toFixed(1) + "px, 0)";
     indicator.style.opacity = "1";
   }
 
@@ -76,31 +69,6 @@
     } else {
       hideIndicator();
     }
-  }
-
-  /* ------------------------------------------------------------------------
-     Mobile Horizontal Strip Auto-Scroll
-     ------------------------------------------------------------------------ */
-
-  function scrollLinkIntoStripView(link) {
-    if (!linksWrap || !link) {
-      return;
-    }
-    if (linksWrap.scrollWidth <= linksWrap.clientWidth + 2) {
-      return;
-    }
-
-    var wrapRect = linksWrap.getBoundingClientRect();
-    var linkRect = link.getBoundingClientRect();
-    var currentLeft = linksWrap.scrollLeft;
-    var linkCenterInWrap =
-      linkRect.left - wrapRect.left + currentLeft + linkRect.width / 2;
-    var targetLeft = Math.max(0, linkCenterInWrap - linksWrap.clientWidth / 2);
-
-    linksWrap.scrollTo({
-      left: targetLeft,
-      behavior: isReducedMotion() ? "auto" : "smooth"
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -125,10 +93,6 @@
 
     activeLink = nextLink || null;
     syncIndicator();
-
-    if (activeLink) {
-      scrollLinkIntoStripView(activeLink);
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -229,6 +193,9 @@
     );
 
     window.addEventListener("resize", syncIndicator, { passive: true });
+    window.addEventListener("orientationchange", function () {
+      window.requestAnimationFrame(syncIndicator);
+    }, { passive: true });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncIndicator);
@@ -244,7 +211,6 @@
         link.addEventListener("focus", function () {
           hoveredLink = link;
           syncIndicator();
-          scrollLinkIntoStripView(link);
         });
 
         link.addEventListener("click", function () {
@@ -270,7 +236,6 @@
 
   function init() {
     navbar = document.getElementById("navbar");
-    linksWrap = document.getElementById("navbar-links-wrap");
     track = document.getElementById("navbar-track");
     linksList = document.getElementById("navbar-links");
     indicator = document.getElementById("navbar-indicator");

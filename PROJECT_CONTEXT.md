@@ -18,7 +18,7 @@
   - `dark`: Late-night starry sky (`#020617` → `#12307a`), twinkling canvas stars, 7 round bright stars, 5 drifting cumulus clouds, shooting stars.
   - `light`: Evening sky (`#5b6aa8` → `#c9a0b9` → `#ffb98a`), horizon glow, 2 faint stars, 5 blurred warm clouds.
 - **Sky & Landscape**: `#sky` is fixed (`z-index: -1`) behind all content. Grassland (hills, left oak tree, swaying grass tufts, pale-blue flowers, fireflies/pollen) lives **only** inside `<footer id="landscape-footer">`.
-- **Typography & Glass**: `Fraunces` (headings, `--font-heading`) and `DM Sans` (body, `--font-body`). Glass cards use `var(--glass-bg)`, `var(--glass-border)`, `backdrop-filter: blur(14px)` + `-webkit-backdrop-filter: blur(14px)`.
+- **Typography & Glass**: `Cormorant Garamond` (`700`, `--font-name`, hero `<h1>` only), `Fraunces` (headings & footer quote, `--font-heading`), and `DM Sans` (body, `--font-body`). Glass cards use `var(--glass-bg)`, `var(--glass-border)`, `backdrop-filter: blur(14px)` + `-webkit-backdrop-filter: blur(14px)`.
 - **Sections (nav order)**: `About` (`#about`), `Work` (`#work`), `Education` (`#education`), `Projects` (`#projects`), `Skills` (`#skills`), `Highlights` (`#highlights`), `Contact` (`#contact`).
 
 ## File Map
@@ -27,16 +27,16 @@
 - `css/`
   - `variables.css` — Theme tokens (`--sky-*`, `--text`, `--accent`, `--accent-text`, `--glass-*`, landscape palette).
   - `base.css` — Reset, typography, `.skip-link`, `.sr-only`, `.theme-toggle`, `.site-footer__pill`, reduced-motion rules.
-  - `sky.css` / `landscape.css` — Fixed sky backdrop and footer-only grassland.
-  - `navbar.css` — Floating glass pill navbar, mobile horizontal strip, sliding `.navbar__indicator`.
+  - `sky.css` / `landscape.css` — Fixed sky backdrop (pre-softened CSS radial-gradient clouds without `contain: paint`) and footer-only normal-flow quote + `.landscape-footer__stage` grassland.
+  - `navbar.css` — Floating glass pill navbar, mobile full-width link row (2-row wrap `<360px`), sliding `.navbar__indicator`.
   - `hero.css`, `work.css`, `education.css`, `projects.css`, `skills.css`, `highlights.css`, `contact.css` — Section styles.
   - `cursor.css` — Fine-pointer star cursor, trail sparkles, click bursts.
-  - `music.css` — Fixed bottom-right `.audio-controls`, equalizer button, volume popover.
+  - `music.css` — Navbar `.music-control` (left of `#theme-toggle`), 40px equalizer button, downward tooltip & volume popover.
 - `js/` (IIFEs exposing `window.Portfolio*`, initialized in `js/main.js` on `DOMContentLoaded`)
   - `main.js` — `window.Portfolio.prefersReducedMotion()` and module bootstrapper.
   - `theme.js` — `PortfolioTheme` (toggle, `localStorage`, `meta[name="theme-color"]`).
   - `sky.js` — `PortfolioSky` (220-star canvas, shooting stars, mouse parallax).
-  - `landscape.js` — `PortfolioLandscape` (scroll reveal, seeded grass/flowers, particles, wind gusts).
+  - `landscape.js` — `PortfolioLandscape` (scroll reveal, `#landscape-quote` fade-in, seeded grass/flowers, particles, wind gusts).
   - `navbar.js` — `PortfolioNavbar` (`.scrolled`, `IntersectionObserver` active link, indicator).
   - `hero.js` — `PortfolioHero` (typewriter roles, avatar fallback).
   - `work.js` — `PortfolioWork` (scroll reveals, timeline progress, Design Lead "See my work" gallery modal `#work-gallery-modal`, and "Check their social" placeholder link `#shebuilds-social-link`).
