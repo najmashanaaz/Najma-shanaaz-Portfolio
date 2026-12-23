@@ -44,5 +44,5 @@ Live URL: [https://najmashanaaz.github.io/Najma-shanaaz-Portfolio/](https://najm
     ├── highlights/
     ├── skills/
     ├── audio/
-    └── Najma_Shanaaz_Resume.pdf   # Add resume PDF here
+    └── Najma_Shanaaz_Resume.pdf   \PDF here
 ```
