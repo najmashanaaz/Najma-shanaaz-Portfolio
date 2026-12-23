@@ -17,42 +17,39 @@
       image: "assets/highlights/highlight-1.jpg",
       type: "event",
       ariaLabel: "Event Organizer, Celestra event",
-      details: ""
+      details: "Contributed to event planning, team coordination, and on ground execution, ensuring smooth management of activities and an engaging experience for attendees."
     },
     {
       title: "1st Place",
       info: "Poster Design, SSS Shasun Jain College for Women",
       image: "assets/highlights/highlight-2.jpg",
-      type: "award",
-      details: ""
+      type: "award"
     },
     {
       title: "2nd Place",
       info: "IDEATHON '26, SSS Shasun Jain College for Women",
       image: "assets/highlights/highlight-3.jpg",
-      type: "award",
-      details: ""
+      type: "award"
     },
     {
       title: "2nd Place",
       info: "Paper Presentation, Patrician College of Arts & Science",
       image: "assets/highlights/highlight-4.jpg",
-      type: "award",
-      details: ""
+      type: "award"
     },
     {
       title: "Published Research",
       info: "AI Driven Skincare Recommendation, ICRACC '26",
       image: "assets/highlights/highlight-5.jpg",
       type: "paper",
-      details: ""
+      details: "Published in ICRACC ’26, ISBN: 978-81-180146-5-2"
     },
     {
       title: "Published Research",
       info: "Towards Safe and Personalized Skincare Recommendations, IJLTEMAS",
       image: "assets/highlights/highlight-6.jpg",
       type: "paper",
-      details: ""
+      details: "Published in IJLTEMAS, ISSN: 2278-2540 "
     },
     {
       title: "Volunteer of the Month",
@@ -60,7 +57,7 @@
       image: "assets/highlights/highlight-7.jpg",
       type: "award",
       ariaLabel: "Volunteer of the Month, SheBuilds Tech Community",
-      details: ""
+      details: "Contributed to Tamil Nadu's first Women tech community for more than 1 year."
     },
     {
       title: "Project Expo",
@@ -68,7 +65,7 @@
       image: "assets/highlights/highlight-8.jpg",
       type: "event",
       ariaLabel: "Project Expo, SSS Shasun Jain College for Women",
-      details: ""
+      details: "Presented a ui/ux and concept of college community app for students"
     }
   ];
 
