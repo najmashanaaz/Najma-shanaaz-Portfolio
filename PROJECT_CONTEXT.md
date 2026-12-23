@@ -50,5 +50,5 @@
 ## Conventions
 - **JS Modules**: Plain IIFEs (`(function () { "use strict"; ... window.PortfolioX = { init: init }; })();`) registered in `js/main.js`.
 - **Adding Design Work**: Edit `DESIGN_WORK` under `// EDIT YOUR DESIGN WORK HERE` in `js/work.js` (`src`, `alt`, `caption`).
-- **Adding a Highlight**: Edit the `HIGHLIGHTS_DATA` array under `// EDIT YOUR HIGHLIGHTS HERE` in `js/highlights.js` (`title`, `info`, `image`, `type`: `"event"|"award"|"paper"`, optional `ariaLabel`, `details`), and place `highlight-N.jpg` in `assets/highlights/`.
+- **Adding a Highlight**: Edit the `HIGHLIGHTS_DATA` array under `// EDIT YOUR HIGHLIGHTS HERE` in `js/highlights.js` (`title`, `info`, `image`, `type`: `"event"|"award"|"paper"`, optional `ariaLabel`, optional `details` — omitted when empty), and place `highlight-N.jpg` in `assets/highlights/`.
 - **Adding a Project**: Duplicate a `<li class="projects-grid__item">` block in `index.html` under `#projects` (`.project-card__label`, optional `.project-card__status`, `.project-card__title`, `.project-card__subtitle`, `.project-card__desc`, `.project-card__links`). Placeholder `href="#"` links are automatically styled/prevented by `js/projects.js`.

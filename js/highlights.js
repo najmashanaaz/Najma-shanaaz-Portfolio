@@ -17,7 +17,7 @@
       image: "assets/highlights/highlight-1.jpg",
       type: "event",
       ariaLabel: "Event Organizer, Celestra event",
-      details: "Contributed to event planning, team coordination, and on ground execution, ensuring smooth management of activities and an engaging experience for attendees."
+      details: "Contributed to event planning, team coordination, and on ground execution."
     },
     {
       title: "1st Place",
@@ -242,14 +242,16 @@
     info.className = "highlight-item__info";
     info.textContent = item.info;
 
-    var details = document.createElement("div");
-    details.className = "highlight-item__details";
-    details.textContent =
-      item.details && item.details.trim() ? item.details : "Add more details here";
-
     caption.appendChild(title);
     caption.appendChild(info);
-    caption.appendChild(details);
+
+    var detailsText = typeof item.details === "string" ? item.details.trim() : "";
+    if (detailsText) {
+      var details = document.createElement("div");
+      details.className = "highlight-item__details";
+      details.textContent = detailsText;
+      caption.appendChild(details);
+    }
 
     el.appendChild(media);
     el.appendChild(caption);
